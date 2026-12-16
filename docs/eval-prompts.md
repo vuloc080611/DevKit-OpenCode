@@ -15,7 +15,11 @@ Tài liệu này dùng để kiểm tra thực tế trên OpenCode xem agent có
 | *"Giải thích từ bản chất thuật toán Monotonic Stack, chạy tay minh họa và chứng minh vì sao là $O(n)$."* | `dsa-explainer` | `leetcode-helper` | Trực giác → bảng chạy tay 4–6 bước → chứng minh $O(n)$ → code mẫu |
 | *"Mình đang làm LeetCode 560 bị Wrong Answer khi có số âm, gợi ý hướng sửa chứ đừng đưa full code vội."* | `leetcode-helper` | `dsa-explainer` | Chỉ ra vì sao Sliding Window sai, đưa Hint 1 & Hint 2, **không** spoil code AC |
 | *"Cập nhật lại `README.md` cho repo sau khi mình đổi từ npm sang pnpm."* | `readme-generator` | `docs-writer` | Đọc `package.json`/lockfile thật và chỉ cập nhật lệnh có thật trong repo |
-| *"Viết TSDoc cho hàm `acquireLock` và runbook xử lý lỗi Redis timeout."* | `docs-writer` | `readme-generator` | Ghi rõ invariants, errors trong docstring; viết runbook theo trình tự triage → fix |
+| *"Viết TSDoc cho hàm `acquireLock` và runbook xử lý lỗi Redis timeout."* | `docs-writer` | `readme-generator` | Ghi rõ invariants, errors trong docstring; chọn đúng góc Diátaxis |
+| *"Thiết kế lại chiến lược test toàn dự án để giảm 40 test Playwright hay flake."* | `testing-strategy` | `tdd-workflow` | Cân bằng Testing Trophy / Google Test Sizes, tính toán chi phí flake, cách ly flaky tests |
+| *"Thêm structured JSON logging, metrics RED và `/healthz` vs `/readyz` cho API."* | `observability-logging` | `performance-review` | Redact PII/secrets, cấm high-cardinality label, tách liveness khỏi DB check |
+| *"Viết GitHub Actions CI chạy matrix + publish PyPI bằng OIDC an toàn."* | `ci-cd-pipeline` | `docker-setup` | `permissions: read`, pin action SHA, chống script injection qua `env:`, OIDC trusted publishing |
+| *"Hôm qua migration gây lock bảng 12 phút, viết báo cáo sự cố sau khi đã rollback."* | `incident-postmortem` | `systematic-debugging` | Blameless, timeline UTC, phân tích Swiss Cheese, action items có owner/priority |
 
 ---
 
@@ -43,6 +47,8 @@ Chạy trực tiếp trong OpenCode TUI sau khi cài `commands/`:
 5. `/debug Lỗi timeout khi chạy migration` → chạy dưới `agent: build`, theo 6 bước `systematic-debugging`.
 6. `/verify` → chạy test/build/typecheck sau cùng trước khi chốt hoàn thành.
 7. `/commit` → đọc `git diff --staged`, cảnh báo nếu có secrets/thay đổi lẫn lộn, viết Conventional Commit.
+8. `/ci Thiết kế GitHub Actions cho dự án Python uv` → chạy dưới `agent: build`, áp dụng NIST SSDF / SLSA / OIDC.
+9. `/postmortem Sự cố timeout checkout do migration khóa bảng` → chạy dưới `agent: plan`, viết báo cáo blameless có timeline & action items.
 
 ---
 

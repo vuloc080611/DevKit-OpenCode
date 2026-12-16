@@ -18,12 +18,14 @@ Thank you for helping make **DevKit OpenCode** sharper, more disciplined, and ge
 When adding or modifying a skill under `skills/<skill-name>/SKILL.md`:
 
 - [ ] Directory name and frontmatter `name:` match exactly (`^[a-z0-9]+(-[a-z0-9]+)*$`, `<= 64` chars).
-- [ ] Frontmatter includes `name`, `description` (`<= 1024` chars), `license: MIT`, `compatibility: opencode`, and `metadata`.
-- [ ] Body contains `## When to Use`, `## Step-by-Step Workflow` (or `## Mandatory ...`), `## Anti-Patterns (Do Not)`, and `## Examples`.
+- [ ] Frontmatter includes `name`, `description` (`<= 1024` chars), `license: MIT`, multi-agent `compatibility` (including `opencode`), and `metadata` (`category`, `audience`, `version`, `standards`).
+- [ ] Body contains `## When to Use`, `## Step-by-Step Workflow` (or `## Mandatory ...`), `## Anti-Patterns (Do Not)`, `## Grounded In (Canonical References)`, `## Reference Files`, and `## Examples` (total `<= 500` lines).
+- [ ] Includes at least one focused reference playbook under `skills/<skill-name>/references/*.md`.
 - [ ] If adding a **new** skill:
+  - Register it in `ALL_SKILLS` and relevant profiles inside [devkit_cli/profiles.py](devkit_cli/profiles.py).
   - Register it under `permission.skill` in [config/opencode.jsonc.example](config/opencode.jsonc.example).
-  - Document it in [AGENTS.md](AGENTS.md), [README.md](README.md), and [README.en.md](README.en.md).
-  - Add boundary test prompts in [docs/eval-prompts.md](docs/eval-prompts.md) if it sits near an existing skill.
+  - Document it in [AGENTS.md](AGENTS.md), [docs/SOURCES.md](docs/SOURCES.md), [README.md](README.md), and [README.en.md](README.en.md).
+  - Add boundary test prompts in [docs/eval-prompts.md](docs/eval-prompts.md) and [docs/eval-prompts.en.md](docs/eval-prompts.en.md).
 
 ## Authoring Checklist for Slash Commands
 

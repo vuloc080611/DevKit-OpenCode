@@ -1,161 +1,164 @@
-# DevKit OpenCode (`devkit-opencode`)
+# DevKit OpenCode (`devkit-opencode`) v2.0
+
+[![Validate DevKit OpenCode](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml/badge.svg)](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Skills: 28](https://img.shields.io/badge/Skills-28%20(with%20References)-brightgreen.svg)](docs/SOURCES.md)
+[![Agents: 6](https://img.shields.io/badge/Agents-OpenCode%20%7C%20Claude%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Windsurf%20%7C%20Codex-purple.svg)](INSTALL.en.md)
 
 [Tiếng Việt](README.md) | **English**
 
-A practical, engineering-disciplined suite of **24 OpenCode Skills** and **8 Custom Slash Commands** built on the [Agent Skills specification](https://opencode.ai/docs/skills/) for developers from **students to mid-level engineers**.
+An evidence-based suite of **28 Agent Skills** (100% paired with deep `references/` playbooks) and **10 Custom Slash Commands** built on the open [Agent Skills specification (`agentskills.io`)](https://agentskills.io), supporting **6 AI coding agents**: **OpenCode, Claude Code, Cursor, Antigravity, Windsurf, and Codex CLI**.
 
-Instead of loose one-off prompt snippets, `devkit-opencode` covers the **entire software development lifecycle**: requirements clarification, specs & ADRs, task planning, TDD & incremental slices, evidence-based debugging, pre-completion verification, multi-dimensional reviews, web/backend engineering, and structured student learning.
-
----
-
-## Core Philosophy
-
-1. **Clarify Before Coding:** Interrogate vague requests (`grill-me`), lock contracts (`spec-writer`), and break down tasks with verification steps (`project-planner`).
-2. **Disciplined Implementation:** Red-Green-Refactor (`tdd-workflow`) and small verified vertical slices (`incremental-implementation`).
-3. **Never Guess When Debugging:** Reproduce → Gather logs/traces → Formulate 1 hypothesis → Verify → Fix root cause (`systematic-debugging`).
-4. **No Completion Claims Without Proof:** Run fresh tests, typechecks, and builds after the final edit (`verification-before-done`).
-5. **One Skill = One Clear Job:** Each `SKILL.md` provides sharp trigger boundaries, a step-by-step workflow, explicit **Anti-Patterns**, and concrete Input/Output examples.
+Every skill in **v2.0** is grounded in canonical software engineering textbooks, 2025–2026 international standards, and empirical engineering reports — see the full bibliography in [docs/SOURCES.md](docs/SOURCES.md).
 
 ---
 
-## Skill Lifecycle Flow
+## What Makes v2.0 Different
 
-```mermaid
-flowchart LR
-    A["Idea / Request"] --> B["grill-me<br/>Clarify edge cases"]
-    B --> C["spec-writer<br/>PRD / Contract"]
-    C --> D["architecture-decision<br/>Trade-off ADR"]
-    C --> E["project-planner<br/>Tasks + Verify steps"]
-    E --> F["tdd-workflow /<br/>incremental-implementation"]
-    G["Bug / Crash"] --> H["systematic-debugging<br/>Reproduce -> Hypothesis -> Fix"]
-    F --> I["code-review / security-review /<br/>performance-review"]
-    H --> I
-    I --> J["verification-before-done<br/>Fresh command proof"]
-    J --> K["git-commit / changelog-generator /<br/>readme-generator / docs-writer"]
-```
+1. **Grounded in Canonical Textbooks, Standards & Empirical Studies:**
+   - **Security & Supply Chain:** Updated for **OWASP Top 10:2025** (A01+SSRF, A02 Misconfiguration, **A03 Supply Chain Failures**, **A10 Fail-Closed Exceptional Conditions**), **OWASP ASVS 5.0**, **OWASP LLM/Agentic Top 10:2025**, **NIST SP 800-218 SSDF**, **CIS Benchmarks**, and **SLSA**.
+   - **Empirical Countermeasures for AI Coding Failure Modes:** Incorporates **DORA (2025–2026)** (*Small Batches*, post-edit *Verification Gate*) and **GitClear "Maintainability Gap" (2025–2026)** (*Search-Before-Write* and *AI-Diff Audit* countering +81% cloned blocks and -70% refactoring).
+   - **Core Engineering & CS Foundations:** **RFC 9110 / RFC 9457**, **OpenAPI 3.1**, **W3C WCAG 2.2**, **Core Web Vitals (INP ≤ 200ms)**, **ISO/IEC/IEEE 29148 & ISO 25010:2023**, **OpenTelemetry**, **Diátaxis**, **C4 Model**, **CLRS (4th ed.)**, **DDIA**, and **Google SWE & SRE Books**.
+2. **One Source of Truth → 6 AI Coding Agents:**
+   - Install natively to **OpenCode**, **Claude Code**, **Cursor** (auto-generates `.cursor/rules/devkit.mdc`), **Antigravity**, **Windsurf**, and **Codex CLI**.
+3. **Zero-Dependency CLI & Safe Cross-OS Installers:**
+   - `devkit` CLI (`pipx` / `uvx`) plus upgraded `scripts/install.sh` & `scripts/install.ps1` with `--agent`, `--profile` (`core`, `web`, `student`, `all`), `--symlink`, `--dry-run`, `--uninstall` (manifest-tracked surgical removal), `devkit doctor`, and **non-destructive config merging**.
 
 ---
 
-## Complete Skill Catalog (24 Skills)
+## Supported AI Coding Agents
 
-### A. Planning & Requirements
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 1 | [grill-me](skills/grill-me/SKILL.md) | Relentlessly clarify requirements, edge cases, and non-goals before coding | Vague feature request or unclear constraints |
-| 2 | [spec-writer](skills/spec-writer/SKILL.md) | Write crisp PRDs with flows, contracts, edge cases, and acceptance criteria | Need a formal spec after requirements alignment |
-| 3 | [project-planner](skills/project-planner/SKILL.md) | Break specs into dependency-ordered tasks with per-task verification commands | Need an executable implementation roadmap |
-| 4 | [architecture-decision](skills/architecture-decision/SKILL.md) | Author objective ADRs comparing options, ops costs, and reversibility | Choosing stacks, DBs, queues, or system boundaries |
-
-### B. Implementation Discipline
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 5 | [tdd-workflow](skills/tdd-workflow/SKILL.md) | Strict Red-Green-Refactor: failing test first, minimal pass, safe refactor | Implementing business logic, APIs, or regression fixes |
-| 6 | [incremental-implementation](skills/incremental-implementation/SKILL.md) | Deliver multi-file work in small green vertical slices | Executing multi-layer plans without big-bang diffs |
-| 7 | [systematic-debugging](skills/systematic-debugging/SKILL.md) | 6-step scientific root-cause debugging (with 2-hypothesis circuit breaker) | Investigating crashes, regressions, or flaky tests |
-| 8 | [verification-before-done](skills/verification-before-done/SKILL.md) | Final gate requiring fresh post-edit test/build evidence before claiming done | Before concluding any fix, feature, or PR |
-
-### C. Code Quality & Review
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 9 | [code-review](skills/code-review/SKILL.md) | Multi-dimensional review ranked from `[Blocker]` to `[Nit]` with exact fixes | Reviewing diffs, PRs, or modules |
-| 10 | [security-review](skills/security-review/SKILL.md) | Audit OWASP Top 10, AuthN/AuthZ (IDOR), injection, secrets, and dependencies | Auditing auth, uploads, webhooks, or security posture |
-| 11 | [performance-review](skills/performance-review/SKILL.md) | Measure-first optimization for N+1 queries, memory, complexity, and bundles | Investigating slow endpoints, CPU spikes, or lag |
-| 12 | [refactor-safe](skills/refactor-safe/SKILL.md) | Behavior-preserving restructuring guarded by characterization tests | Splitting monoliths or renaming module contracts |
-| 13 | [code-simplification](skills/code-simplification/SKILL.md) | Flatten deep nesting, remove dead abstractions and over-engineering | Simplifying bloated, hard-to-read local logic |
-
-### D. Daily Dev Tools
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 14 | [git-commit](skills/git-commit/SKILL.md) | Craft Conventional Commits grounded strictly in `git diff`, checking for secrets | Staging/committing changes or splitting mixed diffs |
-| 15 | [changelog-generator](skills/changelog-generator/SKILL.md) | Build Keep-a-Changelog release notes from real `git log` / tags | Preparing releases or updating `CHANGELOG.md` |
-| 16 | [readme-generator](skills/readme-generator/SKILL.md) | Generate/update `README.md` verified against real scripts and env files | Bootstrapping or refreshing project READMEs |
-| 17 | [docs-writer](skills/docs-writer/SKILL.md) | Write high-signal docstrings, API guides, architecture notes, and runbooks | Documenting code contracts or ops procedures |
-
-### E. Web & Backend
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 18 | [api-designer](skills/api-designer/SKILL.md) | Design REST/GraphQL APIs (status codes, pagination, idempotency, errors) | Designing endpoints or OpenAPI/GraphQL contracts |
-| 19 | [database-schema](skills/database-schema/SKILL.md) | Model normalized schemas, DB constraints, composite indexes, safe migrations | Designing SQL/Prisma schemas or zero-downtime migrations |
-| 20 | [frontend-component](skills/frontend-component/SKILL.md) | Build accessible, responsive UI components matching project design tokens | Creating React/Vue/Svelte/Tailwind components |
-| 21 | [docker-setup](skills/docker-setup/SKILL.md) | Write multi-stage Dockerfiles (non-root, cached) and healthchecked Compose | Containerizing apps or local/prod stacks |
-
-### F. Student & Learning
-| # | Skill | Purpose | Typical Trigger |
-|---|---|---|---|
-| 22 | [dsa-explainer](skills/dsa-explainer/SKILL.md) | Teach DSA with intuition, dry-run trace, Big-O proof, and reference code | Learning algorithms or data structures |
-| 23 | [leetcode-helper](skills/leetcode-helper/SKILL.md) | Coach coding interview problems via progressive hints without instant spoilers | Solving LeetCode or debugging `WA`/`TLE` |
-| 24 | [assignment-helper](skills/assignment-helper/SKILL.md) | Mentor coursework & capstone projects ethically (rubric, design, report, viva) | Term projects, labs, or graduation capstones |
-
----
-
-## Custom Slash Commands (`commands/`)
-
-| Command | Agent | Backing Skill | Purpose |
-|---|---|---|---|
-| `/grill <idea>` | `plan` | [grill-me](skills/grill-me/SKILL.md) | Clarify scope & edge cases before coding (read-only) |
-| `/plan <feature>` | `plan` | [project-planner](skills/project-planner/SKILL.md) | Break feature into verified implementation tasks |
-| `/tdd <task>` | `build` | [tdd-workflow](skills/tdd-workflow/SKILL.md) | Implement strictly via Red-Green-Refactor |
-| `/debug <issue>` | `build` | [systematic-debugging](skills/systematic-debugging/SKILL.md) | Run 6-step evidence-based root-cause debugging |
-| `/verify` | `build` | [verification-before-done](skills/verification-before-done/SKILL.md) | Run post-edit test/build verification checks |
-| `/review <scope>` | `plan` | [code-review](skills/code-review/SKILL.md) | Perform severity-ranked code review |
-| `/security <scope>` | `plan` | [security-review](skills/security-review/SKILL.md) | Audit auth, authorization, injection, and secrets |
-| `/commit` | `build` | [git-commit](skills/git-commit/SKILL.md) | Craft an accurate Conventional Commit from git diff |
+| `--agent` | Project Skills | Global Skills | Rules / Config Adapter | Slash Commands |
+|---|---|---|---|---|
+| `opencode` *(default)* | `.opencode/skills/` | `~/.config/opencode/skills/` | `AGENTS.md` + `opencode.jsonc` (smart merge) | `.opencode/commands/` |
+| `claude` | `.claude/skills/` | `~/.claude/skills/` | `CLAUDE.md` (marker-bounded merge) | `.claude/commands/` |
+| `cursor` | `.cursor/skills/` | `~/.cursor/skills/` | `.cursor/rules/devkit.mdc` (`alwaysApply: true`) | — |
+| `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/` | `AGENTS.md` (marker-bounded merge) | — |
+| `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` | `.windsurfrules` / `global_rules.md` | — |
+| `codex` | `.agents/skills/` | `~/.agents/skills/` | `AGENTS.md` (marker-bounded merge) | — |
 
 ---
 
 ## Quick Installation
 
-Full installation options (including Project-local and manual symlink setups) are in [INSTALL.md](INSTALL.md).
+See [INSTALL.en.md](INSTALL.en.md) ([Tiếng Việt](INSTALL.md)) for full instructions, profiles, symlinks, and troubleshooting.
 
-### Scripted Install (Recommended — Auto-Backups Existing Configs)
+### Option 1: 1-Command Python CLI (`pipx` — Recommended)
 
-- **Windows (PowerShell):**
+```bash
+pipx install git+https://github.com/vuloc080611/DevKit-OpenCode.git
 
-```powershell
-git clone https://github.com/vuloc080611/DevKit-OpenCode.git
-Set-Location DevKit-OpenCode
-powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+# Install all 28 skills + 10 commands for OpenCode (default)
+devkit install --agent opencode
+
+# Or install for Claude Code, Cursor, Antigravity, or all 6 agents
+devkit install --agent claude --profile web
+devkit install --agent antigravity --profile all
+devkit install --agent all --scope project
+
+# Verify installation health or uninstall cleanly without touching personal skills
+devkit doctor --agent all
+devkit uninstall --agent opencode
 ```
 
-- **Linux / macOS:**
+### Option 2: Cross-OS Scripts (from Git Clone)
 
 ```bash
 git clone https://github.com/vuloc080611/DevKit-OpenCode.git
 cd DevKit-OpenCode
-chmod +x scripts/install.sh && ./scripts/install.sh
+
+# Linux / macOS
+./scripts/install.sh --agent opencode --profile all --symlink
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Agent opencode -SkillProfile all
 ```
 
-*(Pass `-CoreOnly` / `--core-only` to install just the 9 core discipline skills, or `-Scope Project` / `--project` for project-local `.opencode/` setup.)*
+---
 
-### Quick Install via `skills` CLI
+## Complete Skill Catalog (28 Skills — 100% with Deep `references/`)
+
+### A. Planning & Requirements (4 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 1 | [grill-me](skills/grill-me/SKILL.md) | Relentlessly clarify requirements, edge cases, and non-goals before coding | ISO/IEC/IEEE 29148, Wiegers, Cagan Four Risks |
+| 2 | [spec-writer](skills/spec-writer/SKILL.md) | Write crisp PRDs with NFRs and Given/When/Then acceptance criteria | ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, SBE |
+| 3 | [project-planner](skills/project-planner/SKILL.md) | Break specs into Small-Batch SPIDR tasks with per-task verification | DORA 2024–2026, Mike Cohn SPIDR, McConnell |
+| 4 | [architecture-decision](skills/architecture-decision/SKILL.md) | Author objective ADRs comparing options, ops cost, and Fitness Functions | MADR 4.0, Richards & Ford, Kleppmann DDIA |
+
+### B. Implementation Discipline (4 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 5 | [tdd-workflow](skills/tdd-workflow/SKILL.md) | Strict Red-Green-Refactor with disciplined Test Double selection | Kent Beck TDD, Meszaros xUnit, Khorikov |
+| 6 | [incremental-implementation](skills/incremental-implementation/SKILL.md) | Small green vertical slices with Search-Before-Write anti-duplication | DORA 2025–2026, GitClear 2026, Fowler Seams |
+| 7 | [systematic-debugging](skills/systematic-debugging/SKILL.md) | 6-step scientific debugging, Infection Chains, Delta Debugging & `git bisect` | Andreas Zeller (*Why Programs Fail*), Agans |
+| 8 | [verification-before-done](skills/verification-before-done/SKILL.md) | Mandatory fresh post-edit execution evidence gate before claiming done | Google SWE Book, NIST SSDF PW.8, DORA |
+
+### C. Code Quality, Security & Operations (7 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 9 | [code-review](skills/code-review/SKILL.md) | Severity-ranked multi-dimensional review with AI-Diff Audit | Google/Microsoft ICSE Studies, GitClear 2026 |
+| 10 | [security-review](skills/security-review/SKILL.md) | Audit AuthN/AuthZ/IDOR/SSRF, Injection, Supply Chain, Fail-Closed & LLM | OWASP Top 10:2025, ASVS 5.0, LLM 2025, NIST SSDF |
+| 11 | [performance-review](skills/performance-review/SKILL.md) | Measure-first optimization via USE Method, SQL plans & Core Web Vitals | Brendan Gregg, Kleppmann DDIA, Core Web Vitals INP |
+| 12 | [refactor-safe](skills/refactor-safe/SKILL.md) | Behavior-preserving restructuring via Characterization Tests & Seams | Martin Fowler (2nd ed.), Michael Feathers |
+| 13 | [code-simplification](skills/code-simplification/SKILL.md) | Remove shallow wrappers, deep nesting, and cognitive complexity | John Ousterhout, Sandi Metz, Cognitive Complexity |
+| 14 | [testing-strategy](skills/testing-strategy/SKILL.md) | Design repo-wide test architecture (Unit/Integration/Property/E2E) & flake control | Testing Trophy, Test Pyramid, Google SWE Book |
+| 15 | [incident-postmortem](skills/incident-postmortem/SKILL.md) | Author blameless postmortems with Swiss Cheese analysis & owned actions | Google SRE Book Ch.15, Allspaw, Reason |
+
+### D. Daily Dev Tools & Automation (5 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 16 | [git-commit](skills/git-commit/SKILL.md) | Scan secrets, enforce atomicity, and craft Conventional Commits from real diffs | Conventional Commits 1.0, Chris Beams 7 Rules |
+| 17 | [changelog-generator](skills/changelog-generator/SKILL.md) | Build Keep-a-Changelog release notes from real `git log` / tags | Keep a Changelog 1.1, SemVer 2.0 |
+| 18 | [readme-generator](skills/readme-generator/SKILL.md) | Generate/update `README.md` verified against real scripts & env files | Standard Readme, GitHub OSS Guides, Diátaxis |
+| 19 | [docs-writer](skills/docs-writer/SKILL.md) | Author Diátaxis-classified docs, docstrings, C4 diagrams & SRE runbooks | Diátaxis, Google Dev Docs Guide, C4 Model |
+| 20 | [ci-cd-pipeline](skills/ci-cd-pipeline/SKILL.md) | Build fast, supply-chain-hardened GitHub Actions / GitLab CI with OIDC | NIST SSDF, SLSA, CIS Supply Chain Benchmark |
+
+### E. Web, Backend & Infrastructure (5 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 21 | [api-designer](skills/api-designer/SKILL.md) | Design REST/GraphQL/webhook contracts with idempotency & RFC 9457 errors | RFC 9110, RFC 9457, OpenAPI 3.1, Google AIPs, Stripe |
+| 22 | [database-schema](skills/database-schema/SKILL.md) | Model 3NF schemas, query-driven indexes, concurrency defenses & safe migrations | Kleppmann DDIA, Winand, Sadalage & Fowler |
+| 23 | [frontend-component](skills/frontend-component/SKILL.md) | Build WCAG 2.2 AA accessible, INP-responsive UI components without AI slop | W3C WCAG 2.2 (ISO 40500), WAI-ARIA APG, CWV INP |
+| 24 | [docker-setup](skills/docker-setup/SKILL.md) | Write CIS-hardened multi-stage Dockerfiles, BuildKit & healthchecked Compose | CIS Docker Benchmark, OCI/BuildKit, SLSA, 12-Factor |
+| 25 | [observability-logging](skills/observability-logging/SKILL.md) | Instrument wide-event JSON logs, 4 Golden Signals/RED, OTel & health probes | Google SRE Book, Observability Engineering, OTel |
+
+### F. Student & Learning (3 Skills)
+| # | Skill | Purpose | Canonical Foundations |
+|---|---|---|---|
+| 26 | [dsa-explainer](skills/dsa-explainer/SKILL.md) | Teach DSA with intuition, dry-run traces, Loop Invariants & Big-O proofs | CLRS (4th ed.), Skiena, Sedgewick & Wayne |
+| 27 | [leetcode-helper](skills/leetcode-helper/SKILL.md) | 4-tier anti-spoiler coding coaching & constraint-driven `WA`/`TLE` debugging | George Pólya (*How to Solve It*), Vygotsky ZPD |
+| 28 | [assignment-helper](skills/assignment-helper/SKILL.md) | Ethical coursework & capstone mentoring (IMRaD reports, C4/UML, viva prep) | ACM/IEEE Ethics, ISO 29148, C4/UML 2.5 |
+
+---
+
+## 10 Custom Slash Commands (`commands/`)
+
+Supported natively in **OpenCode** and **Claude Code**:
+
+| Command | Agent | Backing Skill | Purpose |
+|---|---|---|---|
+| `/grill <idea>` | `plan` | [grill-me](skills/grill-me/SKILL.md) | Clarify scope & edge cases before coding (read-only) |
+| `/plan <feature>` | `plan` | [project-planner](skills/project-planner/SKILL.md) | Break feature into verified Small-Batch tasks |
+| `/tdd <task>` | `build` | [tdd-workflow](skills/tdd-workflow/SKILL.md) | Implement strictly via Red-Green-Refactor |
+| `/debug <issue>` | `build` | [systematic-debugging](skills/systematic-debugging/SKILL.md) | Run 6-step scientific root-cause debugging |
+| `/verify` | `build` | [verification-before-done](skills/verification-before-done/SKILL.md) | Run fresh post-edit verification checks |
+| `/review <scope>` | `plan` | [code-review](skills/code-review/SKILL.md) | Perform severity-ranked code review + AI-Diff Audit |
+| `/security <scope>` | `plan` | [security-review](skills/security-review/SKILL.md) | Audit OWASP 2025, ASVS 5.0, IDOR, injection & secrets |
+| `/commit` | `build` | [git-commit](skills/git-commit/SKILL.md) | Scan secrets & craft accurate Conventional Commits |
+| `/ci <scope>` | `build` | [ci-cd-pipeline](skills/ci-cd-pipeline/SKILL.md) | Design or harden CI/CD pipelines (SLSA / OIDC) |
+| `/postmortem <incident>` | `plan` | [incident-postmortem](skills/incident-postmortem/SKILL.md) | Write blameless postmortem & systemic action items |
+
+---
+
+## Validation, Evaluation & Contributing
 
 ```bash
-npx skills add vuloc080611/DevKit-OpenCode -a opencode -g
+python scripts/validate.py
+python -m unittest discover -s tests -v
 ```
 
----
-
-## Recommended Adoption Order
-
-1. **Clarify & Plan:** `grill-me` + `project-planner`
-2. **Debug & Verify:** `systematic-debugging` + `verification-before-done`
-3. **Test-First Coding:** `tdd-workflow`
-4. **Quality & Security:** `code-review` + `security-review`
-5. **Daily Git & Docs:** `git-commit` + `readme-generator`
-6. **Domain & Learning:** Web/Backend (`api-designer`, `database-schema`, `frontend-component`, `docker-setup`), Refactoring/Perf, or Learning (`dsa-explainer`, `leetcode-helper`, `assignment-helper`).
-
----
-
-## Validation & Contributing
-
-- Validate repository integrity and unit tests locally with:
-  ```bash
-  python scripts/validate.py
-  python -m unittest discover -s tests -v
-  ```
-- Review trigger accuracy prompts in [docs/eval-prompts.md](docs/eval-prompts.md).
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing new skills or commands, and see [CHANGELOG.md](CHANGELOG.md) for release history.
-
-## License
-
-Released under the [MIT License](LICENSE).
+- Canonical sources & bibliography: [docs/SOURCES.md](docs/SOURCES.md)
+- Trigger boundary evaluation suite: [docs/eval-prompts.en.md](docs/eval-prompts.en.md) ([Tiếng Việt](docs/eval-prompts.md))
+- Contributing guide & release history: [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
+- License: [MIT License](LICENSE)

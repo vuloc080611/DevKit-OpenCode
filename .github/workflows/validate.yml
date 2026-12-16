@@ -6,49 +6,80 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  validate-linux:
-    runs-on: ubuntu-latest
+  validate-unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
-      - name: Validate repository structure and links
+      - name: Validate repository structure, YAML frontmatter, references, and links
         run: python scripts/validate.py
 
-      - name: Run validator unit tests
+      - name: Run full validator and multi-agent installer test suite
         run: python -m unittest discover -s tests -v
 
-      - name: Check bash installer syntax and dry-run
+      - name: Lint install.sh with bash -n and shellcheck
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
         run: |
           bash -n scripts/install.sh
-          bash scripts/install.sh --target /tmp/devkit-test
-          bash scripts/install.sh --target /tmp/devkit-core --core-only --skip-config --no-commands
+          shellcheck scripts/install.sh
+
+      - name: Smoke-test multi-agent install, doctor, symlink, and uninstall
+        run: |
+          bash scripts/install.sh --agent all --profile core --target /tmp/devkit-all --dry-run
+          bash scripts/install.sh --agent all --profile all --target /tmp/devkit-all
+          PYTHONPATH=. python -m devkit_cli doctor --agent all --target /tmp/devkit-all
+          bash scripts/install.sh --agent all --target /tmp/devkit-all --uninstall
+          bash scripts/install.sh --agent opencode --profile core --symlink --target /tmp/devkit-sym --skip-config --no-commands
+          PYTHONPATH=. python -m devkit_cli doctor --agent opencode --target /tmp/devkit-sym
+          bash scripts/install.sh --agent opencode --target /tmp/devkit-sym --uninstall
 
   validate-windows:
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Validate repository structure and links
+      - name: Validate repository structure, YAML frontmatter, references, and links
         run: python scripts/validate.py
 
-      - name: Run validator unit tests
+      - name: Run full validator and multi-agent installer test suite
         run: python -m unittest discover -s tests -v
 
-      - name: Check PowerShell installer dry-run
+      - name: Smoke-test PowerShell multi-agent installer, doctor, and uninstall
         shell: pwsh
         run: |
-          .\scripts\install.ps1 -TargetDir "$env:RUNNER_TEMP\devkit-full"
-          .\scripts\install.ps1 -TargetDir "$env:RUNNER_TEMP\devkit-core" -CoreOnly -SkipConfig -NoCommands
+          .\scripts\install.ps1 -Agent all -SkillProfile core -TargetDir "$env:RUNNER_TEMP\devkit-dry" -DryRun
+          if (Test-Path "$env:RUNNER_TEMP\devkit-dry") { throw "DryRun should not create target directory" }
+          .\scripts\install.ps1 -Agent all -SkillProfile all -TargetDir "$env:RUNNER_TEMP\devkit-full"
+          $env:PYTHONPATH = "."
+          python -m devkit_cli doctor --agent all --target "$env:RUNNER_TEMP\devkit-full"
+          .\scripts\install.ps1 -Agent all -TargetDir "$env:RUNNER_TEMP\devkit-full" -Uninstall
+          .\scripts\install.ps1 -Agent opencode -CoreOnly -SkipConfig -NoCommands -TargetDir "$env:RUNNER_TEMP\devkit-core"
+          $count = (Get-ChildItem -Directory "$env:RUNNER_TEMP\devkit-core\skills").Count
+          if ($count -ne 9) { throw "Expected 9 core skills, found $count" }
