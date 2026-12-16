@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "devkit-opencode"
+version = "2.0.0"
+description = "Evidence-based Agent Skills & Slash Commands for OpenCode, Claude Code, Cursor, Antigravity, Windsurf & Codex CLI."
+readme = "README.en.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "Vu Loc", email = "vuloc668165@gmail.com" },
+]
+keywords = [
+  "opencode",
+  "claude-code",
+  "cursor",
+  "antigravity",
+  "codex",
+  "agent-skills",
+  "ai-coding",
+  "software-engineering",
+  "tdd",
+  "owasp",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/vuloc080611/DevKit-OpenCode"
+Repository = "https://github.com/vuloc080611/DevKit-OpenCode"
+Issues = "https://github.com/vuloc080611/DevKit-OpenCode/issues"
+Changelog = "https://github.com/vuloc080611/DevKit-OpenCode/blob/main/CHANGELOG.md"
+
+[project.scripts]
+devkit = "devkit_cli.cli:main"
+devkit-opencode = "devkit_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["devkit_cli"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "devkit_cli/_bundled/skills"
+"commands" = "devkit_cli/_bundled/commands"
+"config" = "devkit_cli/_bundled/config"
+"AGENTS.md" = "devkit_cli/_bundled/AGENTS.md"
+"docs/SOURCES.md" = "devkit_cli/_bundled/SOURCES.md"
