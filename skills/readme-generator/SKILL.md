@@ -2,11 +2,12 @@
 name: readme-generator
 description: Inspect the actual repository codebase, dependencies, scripts, env variables, and architecture to generate or update an accurate project README.md with verified commands and zero hallucinated instructions. Use strictly when creating or refreshing README.md ("viết README", "cập nhật README"). For docstrings, API guides, or ops runbooks, use docs-writer.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: devtools
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Standard Readme Spec, GitHub Open Source Guides, Diataxis"
 ---
 
 # README Generator — Grounded, Accurate Project Documentation
@@ -53,6 +54,16 @@ Create scannable, practical `README.md` files verified strictly against real fil
 - [ ] Every env variable matches `.env.example` or config parser
 - [ ] Every markdown link points to an existing file/heading
 - [ ] Prerequisites and quick-start steps tested or cross-checked against config
+
+## Grounded In (Canonical References)
+
+- **Standard Readme Specification** (Richard Littauer) — consistent scannable top-level repository documentation structure.
+- **GitHub Open Source Guides** — reducing contributor and user onboarding friction.
+- **Diátaxis Documentation Framework** — keeping `README.md` focused on rapid orientation/quickstart while linking deep references into `docs/`.
+
+## Reference Files
+
+- For archetype-specific README blueprints (CLI, Library, Web App, Skill Kit) and ground-truth checks, see [oss-readme-blueprint.md](references/oss-readme-blueprint.md).
 
 ## Examples
 

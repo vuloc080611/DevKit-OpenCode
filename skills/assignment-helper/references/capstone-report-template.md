@@ -43,3 +43,11 @@ Tài liệu tham khảo cho `assignment-helper` giúp sinh viên trình bày bá
 - Giải thích được **tại sao chọn schema/quan hệ bảng và index đó**.
 - Chỉ ra được **ít nhất 2 edge case hoặc lỗ hổng bảo mật đã xử lý** (ví dụ: race condition, IDOR, validation, hash mật khẩu).
 - Demo được kịch bản **lỗi** (nhập sai, mất quyền, dữ liệu trùng) chứ không chỉ happy path.
+
+---
+
+## Quy Chuẩn Trích Dẫn & Liêm Chính Học Thuật (ACM / IEEE)
+- **Trích dẫn chuẩn IEEE (khuyến nghị cho ngành Kỹ thuật Phần mềm/CNTT):**
+  - Sách: `[1] M. Kleppmann, Designing Data-Intensive Applications. Sebastopol, CA: O'Reilly Media, 2017.`
+  - Tiêu chuẩn / Tài liệu web: `[2] OWASP Foundation, "OWASP Top 10:2025," 2025. [Online]. Available: https://owasp.org/Top10/`
+- **Tuyệt đối không bịa số liệu:** Chỉ đưa kết quả test, độ trễ đo thật, hoặc phản hồi khảo sát thật đã thu thập. Nếu phần nào chưa kịp thực nghiệm, ghi rõ trong mục **4.3 Hạn chế hiện tại**.

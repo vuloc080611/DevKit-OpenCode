@@ -2,11 +2,12 @@
 name: dsa-explainer
 description: Explain general data structures and algorithms from first principles with intuition, step-by-step dry-run trace, time and space complexity proof, common pitfalls, and clean reference code. Use when learning or reviewing DSA concepts ("giải thích thuật toán", "cấu trúc dữ liệu", "Big-O", "how does Dijkstra/BFS/DP work"). For progressive non-spoil coding problem hints, use leetcode-helper.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: learning
   audience: students-and-developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "CLRS 4th Ed, Skiena Algorithm Design Manual, Sedgewick & Wayne, Laaksonen CPH"
 ---
 
 # DSA Explainer — Intuition, Step-by-Step Trace & Complexity
@@ -62,6 +63,17 @@ Build genuine understanding of data structures and algorithms — never dump bar
 - Pitfall 1...
 - When to use...
 ```
+
+## Grounded In (Canonical References)
+
+- **Cormen, Leiserson, Rivest, Stein (CLRS)** — *Introduction to Algorithms* (4th ed.) — Loop Invariant correctness proofs, asymptotic bounds, and amortized analysis.
+- **Steven Skiena** — *The Algorithm Design Manual* — problem modeling and the Hitchhiker's Guide pattern catalog.
+- **Robert Sedgewick & Kevin Wayne** — *Algorithms* (4th ed.) — visual dry-run traces and clean invariant-preserving implementations.
+- **Antti Laaksonen** — *Competitive Programmer's Handbook* — practical constraint-to-complexity selection.
+
+## Reference Files
+
+- For CLRS Loop Invariant proofs, Amortized Analysis methods, and the Constraint-to-Pattern Signal Table, see [clrs-pattern-and-complexity-guide.md](references/clrs-pattern-and-complexity-guide.md).
 
 ## Examples
 

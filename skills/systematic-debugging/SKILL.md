@@ -2,11 +2,12 @@
 name: systematic-debugging
 description: Use whenever investigating bugs, crashes, TypeErrors, HTTP 500s, CI failures, flaky tests, or regressions ("debug lỗi", "sửa bug", "tại sao lỗi", "investigate crash", "flaky test"). Enforces 6-step scientific root-cause debugging (Reproduce -> Evidence -> 1 Hypothesis -> Verify -> Root Fix -> Regression Test) with zero guessing.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: implementation
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Andreas Zeller Why Programs Fail, David Agans 9 Rules, Brendan Gregg"
 ---
 
 # Systematic Debugging — Evidence Before Fixes
@@ -76,6 +77,16 @@ Never guess and patch symptoms. Find the proven root cause through reproducible 
 - **Fix & Regression Test:** `<files modified>`
 - **Verification:** `<fresh post-fix test output>`
 ```
+
+## Grounded In (Canonical References)
+
+- **Andreas Zeller** — *Why Programs Fail: A Guide to Systematic Debugging* — Scientific Debugging (TRAFFIC), Infection Chain tracing (*Defect → Infection → Failure*), and Delta Debugging.
+- **David Agans** — *Debugging: The 9 Indispensable Rules* — *"Quit thinking and look"*, *"Divide and conquer"*, *"Change one thing at a time"*, *"Check the plug"*.
+- **Brendan Gregg** — *Systems Performance* — Differential analysis and boundary isolation for runtime/latency faults.
+
+## Reference Files
+
+- For Infection Chain tracing, Delta Debugging, `git bisect` binary search, and Agans' rules, see [scientific-debugging-playbook.md](references/scientific-debugging-playbook.md).
 
 ## Examples
 

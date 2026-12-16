@@ -2,11 +2,12 @@
 name: verification-before-done
 description: Use ALWAYS before claiming any task, bug fix, refactor, or PR is done ("xong chưa", "done", "fixed", "all tests pass", "ready to merge", "verify before done"). Requires executing fresh test, typecheck, lint, and build commands AFTER the final edit and reporting verbatim observed output.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: implementation
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Google SWE Book Ch.11-14, NIST SP 800-218 SSDF PW.8, DORA 2025-2026"
 ---
 
 # Verification Before Done — Evidence Over Assumptions
@@ -67,6 +68,16 @@ Never declare victory based on intuition, stale test runs, or partial checks. Ev
 - **Edge Cases Confirmed:** <list>
 - **Not Verified / Limitations:** <None, or exact gap e.g. "Prod SMTP delivery not tested; verified console fallback in dev">
 ```
+
+## Grounded In (Canonical References)
+
+- **Titus Winters, Tom Manshreck, Hyrum Wright** — *Software Engineering at Google* (Ch. 11–14) — hermetic, repeatable verification and eliminating flaky/misleading test claims.
+- **NIST SP 800-218 (SSDF)** — Practice `PW.8` (*Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements*).
+- **DORA State of DevOps Reports (2025–2026)** — bridging the AI trust gap (~30% low trust in unverified AI output) through mandatory automated post-edit evidence.
+
+## Reference Files
+
+- For the Verification Evidence Matrix by change type and silent-false-positive traps, see [verification-matrix-by-change-type.md](references/verification-matrix-by-change-type.md).
 
 ## Examples
 

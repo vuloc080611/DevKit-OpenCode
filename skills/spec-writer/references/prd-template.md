@@ -56,3 +56,18 @@ Copy and populate this template when executing `spec-writer`. Remove sections on
 ## 9. Open Questions
 - [ ] <Question needing user/product decision before Task planning>
 ```
+
+---
+
+## ISO/IEC 25010:2023 Quality Attributes Prompt Matrix (NFR Checklist)
+
+Before finalizing Section 6, verify every applicable quality characteristic with a **numeric or boolean target** (never write vague words like *"fast"* or *"reliable"*):
+
+| ISO 25010:2023 Characteristic | Concrete Specification Example |
+|---|---|
+| **Performance Efficiency** | p95 < 200 ms at 100 RPS; batch job finishes 100k rows < 2 min; memory < 256 MB |
+| **Security** | AuthZ ownership check on every object read/write; rate limit 20 req/min/user; zero PII in logs |
+| **Reliability & Fault Tolerance** | Idempotent retry via `Idempotency-Key`; transaction rollback on partial failure; 3s upstream timeout |
+| **Compatibility / Evolution** | Backward-compatible additive JSON fields; zero-downtime Expand-Backfill-Contract DB migration |
+| **Interaction Capability (A11y)** | WCAG 2.2 AA compliance, keyboard navigation, clear inline error messages |
+| **Maintainability & Safety** | Structured logs with `requestId`, metrics for success/failure rates, safe feature-flag kill switch |

@@ -36,7 +36,12 @@ Load this checklist during `security-review` when auditing Node.js/TypeScript, P
 - Sensitive endpoints (`login`, `forgot-password`, `otp-verify`, `coupons/preview`) protected with IP + account rate limiting.
 - Production error handlers return generic messages + `requestId`; stack traces, SQL queries, and env dumps stay in server logs only (redacting `Authorization`, `Cookie`, passwords, and tokens).
 
-## 7. AI / LLM & Agent Integrations (If Applicable)
+## 7. AI / LLM & Agent Integrations (OWASP LLM Top 10:2025)
 - LLM API keys (`OPENAI_API_KEY`, `GEMINI_API_KEY`, etc.) reside strictly server-side behind auth + per-user rate/budget quotas — never bundled in frontend JS.
-- Treat untrusted user prompts, scraped webpages, emails, and retrieved RAG documents as untrusted input: never pass raw LLM output directly to `eval`, SQL queries, shell commands, or unsanitized HTML (`XSS`).
-- Enforce explicit authorization checks *inside* tool handlers regardless of what arguments the LLM supplies (never trust model-supplied `userId` or `tenantId` without session verification).
+- **Indirect Prompt Injection (LLM01:2025):** Treat untrusted user prompts, scraped webpages, PDFs, emails, and retrieved RAG chunks as untrusted data — RAG/fine-tuning does NOT neutralize prompt injection. Never pass raw LLM output directly to `eval`, SQL queries, shell commands, or unsanitized HTML (`XSS`).
+- **Agentic Tool Boundaries:** Enforce explicit authorization, allowlists, and human-in-the-loop confirmation *inside* tool handlers regardless of what arguments the LLM supplies (never trust model-supplied `userId`, `tenantId`, or arbitrary file paths).
+
+## 8. Supply Chain & Fail-Closed Exceptions (OWASP Top 10:2025 A03 & A10, NIST SSDF)
+- **A03 Software Supply Chain Failures:** Commit lockfiles (`package-lock.json`, `uv.lock`, `pnpm-lock.yaml`), pin third-party GitHub Actions to full 40-char commit SHAs, disable untrusted `postinstall` scripts where feasible, and run `npm audit` / `pip-audit` / SBOM checks in CI.
+- **A10 Mishandling of Exceptional Conditions:** Inspect `try/catch`, timeouts, JSON/JWT parsing, and rate-limiter fallbacks to confirm every security control **fails closed** (denies access and rolls back partial transactions) rather than silently allowing execution on error.
+- **ASVS 5.0 Outcome Check:** Confirm sensitive data classification (PII, tokens, secrets) is explicitly defined and redacted from structured logs, error responses, and telemetry spans.

@@ -74,3 +74,20 @@ USER node
 EXPOSE 3000
 CMD ["node", "server.js"]
 ```
+
+## 4. CIS Docker Benchmark & Supply-Chain Hardening Checklist
+
+Apply these runtime & build controls on production `compose.yaml` / Dockerfiles:
+- **Pin base images tightly** (minor tag or `@sha256:...` digest for high-assurance SLSA builds) — never `:latest`.
+- **Drop all Linux capabilities & lock privileges** in `compose.yaml`:
+  ```yaml
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  tmpfs:
+    - /tmp
+  ```
+- **Build-time secrets:** Never pass tokens via `ARG` or `ENV` (they persist in `docker history`). Use BuildKit secret mounts (`RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci`).
+- **Graceful shutdown (12-Factor Disposability):** Use JSON exec-form `CMD ["node", "dist/server.js"]` (or `tini` / `init: true` in Compose) so `SIGTERM` reaches PID 1 cleanly.

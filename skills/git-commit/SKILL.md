@@ -2,11 +2,12 @@
 name: git-commit
 description: Use whenever committing code, reviewing staged/working changes before commit, writing a Conventional Commit message, or splitting mixed edits ("viết commit message", "git commit", "stage and commit", "split commits", "conventional commit"). Scans diffs for accidental secrets/debug logs and crafts accurate why-focused messages.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: devtools
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Conventional Commits v1.0.0, Chris Beams 7 Rules, Git Commit Hygiene"
 ---
 
 # Git Commit — Smart Conventional Commits from Real Diffs
@@ -50,6 +51,16 @@ Craft clean, accurate commit messages grounded strictly in the actual diff (`git
 - **DO NOT** use `--no-verify` to bypass pre-commit hooks or linters.
 - **DO NOT** stage and commit `.env`, credentials, or large unintended build artifacts.
 - **DO NOT** amend or force-push commits (`--amend`, `push --force`) unless explicitly requested on unshared local commits.
+
+## Grounded In (Canonical References)
+
+- **Conventional Commits Specification v1.0.0** — structured machine-readable commit types, scopes, and `BREAKING CHANGE` footers.
+- **Chris Beams** — *How to Write a Git Commit Message* — imperative mood, 72-char subject, and explaining *why* in the body.
+- **Linux Kernel & Git Project Guidelines** — atomic single-concern commits so `git bisect` and `git revert` stay clean.
+
+## Reference Files
+
+- For the SemVer type mapping, Chris Beams' 7 Rules, and pre-commit secret-scan checklist, see [conventional-commits-cheatsheet.md](references/conventional-commits-cheatsheet.md).
 
 ## Examples
 

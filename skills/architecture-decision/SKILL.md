@@ -2,11 +2,12 @@
 name: architecture-decision
 description: Use whenever choosing between technologies, databases, queues, auth patterns, or system boundaries ("A vs B", "should we use", "migrate from X to Y", "viết ADR", "so sánh kiến trúc", "trade-offs"). Produces an objective Architecture Decision Record with constraints, real options including status quo, ops cost, and exit triggers.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: planning
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "MADR 4.0, Nygard ADR, Richards & Ford Fundamentals of Software Architecture, Kleppmann DDIA"
 ---
 
 # Architecture Decision — Structured ADR Authoring
@@ -79,8 +80,18 @@ We choose **<Option X>** because <direct link to decision drivers>.
 - **Positive:** ...
 - **Negative / Accepted Trade-offs:** ...
 - **Follow-up Actions:** ...
-- **Revisit Trigger:** <Condition that invalidates this choice>
+- **Fitness Function / Revisit Trigger:** <Automated guard or quantitative condition that invalidates this choice>
 ```
+
+## Grounded In (Canonical References)
+
+- **Michael Nygard (2011) & MADR 4.0** — Markdown Architectural Decision Records standard.
+- **Mark Richards & Neal Ford** — *Fundamentals of Software Architecture* — Architecture Characteristics, trade-off analysis, and evolutionary Fitness Functions.
+- **Martin Kleppmann** — *Designing Data-Intensive Applications (DDIA)* — consistency, dual-write hazards, tail latency, and operational complexity.
+
+## Reference Files
+
+- For One-Way vs Two-Way Door classification, DDIA distributed probes, and Fitness Function examples, see [adr-evaluation-matrix.md](references/adr-evaluation-matrix.md).
 
 ## Examples
 

@@ -12,11 +12,14 @@ Reference guide for `frontend-component` covering interactive ARIA keyboard cont
 | **Tabs** | `role="tablist"`, `role="tab"` (`aria-selected`), `role="tabpanel"` (`aria-labelledby`) | `ArrowLeft`/`ArrowRight` switch tabs; `Tab` enters active panel |
 | **Form Errors & Toasts** | Field `aria-invalid="true"` + `aria-describedby` pointing to error ID; live alert `role="alert"` / `aria-live="polite"` | Error summary or first invalid field focused on failed submit |
 
-## 2. Visual, Motion & Responsive Hygiene
+## 2. WCAG 2.2 AA Visual, Motion & Responsive Hygiene (W3C / ISO 40500)
 - Contrast >= `4.5:1` for normal text, >= `3:1` for large text and UI icons/borders.
-- Support `prefers-reduced-motion: reduce` (`motion-reduce:transition-none` in Tailwind) on all non-essential transitions/animations.
-- Maintain `>= 44x44px` hit target on mobile touch buttons/icon buttons.
-- Test horizontally down to `360px` viewport (table wrappers `overflow-x-auto`, long user strings `break-words` or `truncate`).
+- **Target Size Minimum (WCAG 2.2 SC 2.5.8):** Minimum `24x24 CSS px` everywhere (prefer `>= 44x44px` on touch/mobile controls).
+- **Focus Not Obscured & Focus Appearance (SC 2.4.11/2.4.12):** Focused element must remain visible (not hidden under sticky headers/footers) with a high-contrast `focus-visible` indicator.
+- **Dragging Movements (SC 2.5.7):** Any drag-and-drop or slider control must offer a single-pointer click/button alternative.
+- **Redundant Entry (SC 3.3.7):** Never force users to re-type data already entered earlier in the same multi-step flow.
+- Support `prefers-reduced-motion: reduce` (`motion-reduce:transition-none`) and prevent horizontal overflow down to `360px` viewport.
+- **Core Web Vitals (INP <= 200ms, CLS <= 0.1):** Reserve image/skeleton dimensions (`aspect-ratio`) to prevent layout shifts, and keep event handlers light (avoid heavy synchronous JSON/DOM work inside `onClick`/`onInput`).
 
 ## 3. React / Modern Frontend State Pitfalls
 - **No Derived-State `useEffect`:** Compute derived values (`filteredItems`, `isValid`, `fullName`) directly during render (or `useMemo` only if genuinely expensive), not via `useState` + `useEffect` sync.

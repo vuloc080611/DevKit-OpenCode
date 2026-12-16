@@ -2,11 +2,12 @@
 name: database-schema
 description: Design relational database schemas, entity relationships, constraints, query-driven indexes, and safe reversible migrations (including zero-downtime migration strategies). Use when modeling tables, Prisma/SQL/Drizzle/Alembic schemas, or optimizing indexes ("thiết kế database", "ERD", "migration", "tối ưu index").
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: web-backend
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Kleppmann DDIA, Winand SQL Performance Explained, Sadalage & Fowler Refactoring Databases, PostgreSQL Docs"
 ---
 
 # Database Schema — Data Modeling, Indexes & Safe Migrations
@@ -85,6 +86,13 @@ CREATE INDEX idx_wallet_tx_wallet_created
 > - `UNIQUE (wallet_id, idempotency_key)` prevents double-credit/double-debit on client or webhook retries.
 > - `ON DELETE RESTRICT` protects financial ledger history from accidental user deletion.
 
+## Grounded In (Canonical References)
+
+- **Martin Kleppmann** — *Designing Data-Intensive Applications (DDIA)* — transaction isolation levels, lost updates, write skew, and the Transactional Outbox pattern.
+- **Markus Winand** — *SQL Performance Explained* (`Use The Index, Luke`) — B-Tree leftmost-prefix ordering, covering indexes, and foreign-key indexing.
+- **Pramod Sadalage & Martin Fowler** — *Refactoring Databases* — Expand-Backfill-Contract evolutionary zero-downtime migrations.
+- **C.J. Date / E.F. Codd** — relational normalization (1NF–BCNF) & database-enforced domain invariants.
+
 ## Reference Files
 
-- For zero-downtime PostgreSQL migrations (Expand-Backfill-Contract, `CONCURRENTLY`, `NOT VALID` constraints), see [postgres-migration-patterns.md](references/postgres-migration-patterns.md).
+- For zero-downtime PostgreSQL migrations (Expand-Backfill-Contract, `CONCURRENTLY`, `NOT VALID`), concurrency anomaly defenses, and Transactional Outbox, see [postgres-migration-patterns.md](references/postgres-migration-patterns.md).

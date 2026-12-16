@@ -55,3 +55,11 @@ If lock acquisition times out, fail fast and retry safely instead of stalling pr
 - **Foreign Keys Are NOT Auto-Indexed:** PostgreSQL enforces FKs without creating indexes on child FK columns. Always add indexes on frequently joined/deleted FK columns (`CREATE INDEX CONCURRENTLY idx_order_items_order_id ON order_items(order_id);`) to avoid full table scans on parent `DELETE` or joins.
 - **Covering Indexes (`INCLUDE`):** If hot list queries read 2–3 extra columns after filtering, `CREATE INDEX ... ON orders (user_id, created_at DESC) INCLUDE (status, total_minor);` enables index-only scans without bloating sort keys.
 - **RLS Policy Performance:** Wrap `auth.uid()` / `current_setting(...)` inside a scalar subselect (`USING (user_id = (SELECT auth.uid()))`) so Postgres caches it per statement instead of calling it per row.
+
+## 6. Concurrency Anomalies & Isolation Defenses (Kleppmann, *DDIA*)
+
+| Anomaly | Example Failure | Concrete PostgreSQL Defense |
+|---|---|---|
+| **Lost Update** | Two checkouts read `stock = 1`, both compute `0` and overwrite | Atomic conditional update (`UPDATE items SET stock = stock - 1 WHERE id = $1 AND stock > 0`), `SELECT ... FOR UPDATE`, or optimistic `WHERE version = $expected` |
+| **Write Skew** | Two on-call doctors simultaneously drop shifts because each sees `count >= 2` | `SERIALIZABLE` isolation (with retry on SQLSTATE `40001`), row locking a parent schedule row, or `EXCLUDE USING gist` constraint |
+| **Dual-Write Inconsistency** | DB commits order, then Redis/Kafka/email publish crashes | **Transactional Outbox:** Insert event row into `outbox_events` inside the *same* DB transaction, then relay asynchronously with idempotent consumers |

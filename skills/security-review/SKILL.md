@@ -1,12 +1,13 @@
 ---
 name: security-review
-description: Audit code, APIs, configs, and dependencies for security vulnerabilities covering OWASP Top 10, authentication, authorization/IDOR, input validation, injection (SQLi, XSS, command, SSRF), secrets handling, and supply-chain risks. Use when reviewing auth, payments, file uploads, configs, or running a security audit ("bảo mật", "security audit", "OWASP check"). For general PR quality review, use code-review.
+description: Audit code, APIs, configs, and dependencies for security vulnerabilities covering OWASP Top 10:2025, ASVS 5.0, OWASP LLM/Agentic 2025, authentication, authorization/IDOR/SSRF, supply-chain risks, mishandling of exceptional conditions, injection, and secrets handling. Use when reviewing auth, payments, file uploads, configs, or running a security audit ("bảo mật", "security audit", "OWASP check"). For general PR quality review, use code-review.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: quality
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "OWASP Top 10:2025, OWASP ASVS 5.0, OWASP API Top 10:2023, OWASP LLM Top 10:2025, NIST SSDF SP 800-218"
 ---
 
 # Security Review — Focused Application Security Audit
@@ -36,8 +37,10 @@ Identify exploitable security flaws across trust boundaries, data flows, configu
    - **SSRF:** Validate outbound URLs against allowlists and block private/loopback/metadata IP ranges (`169.254.169.254`, `127.0.0.0/8`, `10.0.0.0/8`, `::1`).
 5. **Inspect Secrets, Cryptography & Data Exposure**:
    - Search for hardcoded API keys, fallback JWT secrets (`process.env.JWT_SECRET || "dev-secret"`), sensitive fields leaked in API responses/logs (passwords, tokens, PII), and missing CORS/CSRF protections.
-6. **Check Dependencies & Config**:
-   - Inspect lockfiles/manifests (`npm audit`, `pip-audit` if available), permissive CORS (`origin: "*"` with `credentials: true`), debug stack traces enabled in prod.
+6. **Check Supply Chain, Config & Exceptional Conditions (OWASP Top 10:2025 A02, A03, A10)**:
+   - **A02 Security Misconfiguration:** Permissive CORS (`origin: "*"` with `credentials: true`), debug stack traces enabled in prod, insecure default headers/cookies.
+   - **A03 Software Supply Chain Failures:** Unpinned dependencies/GitHub Actions, lockfile drift, missing `npm audit`/`pip-audit` checks, untrusted build scripts.
+   - **A10 Mishandling of Exceptional Conditions:** Verify auth/payment/validation code **fails closed** on timeout, parse error, or exception (never `catch {}` that bypasses an auth check or leaves partial state committed).
 7. **Apply Confidence Gate & Report Exploit + Minimal Fix**:
    - Filter out low-confidence theoretical noise: confirm an actual reachable trust-boundary flaw or missing control before flagging `Critical`/`High` (place optional defense-in-depth hardening under `Low`).
    - Rank by Risk (`Critical`, `High`, `Medium`, `Low`) with concrete attack vector and exact remediation code.
@@ -57,10 +60,18 @@ Identify exploitable security flaws across trust boundaries, data flows, configu
 - [ ] Secrets: no hardcoded keys or insecure default fallbacks; no PII/tokens in logs
 - [ ] Transport & Browser: CORS, CSRF, Helmet/CSP headers, secure cookies verified
 - [ ] Files & Webhooks: MIME/magic-bytes + size limits + signature verification (`crypto.timingSafeEqual`)
+- [ ] Supply Chain & Fail-Closed Exceptions (OWASP A03 & A10:2025): pinned deps/actions, fail-closed error handlers, alerting logs
+
+## Grounded In (Canonical References)
+
+- **OWASP Top 10:2025** — including A01 (Broken Access Control + SSRF), A02 (Security Misconfiguration), **A03 (Software Supply Chain Failures)**, and **A10 (Mishandling of Exceptional Conditions)**.
+- **OWASP ASVS 5.0 (2025)** — 17-chapter outcome-based verification standard (Web Frontend, Self-Contained Tokens/JWT, OAuth/OIDC).
+- **OWASP API Security Top 10 (2023)** & **OWASP Top 10 for LLM & Agentic Applications (2025)** — BOLA, Indirect Prompt Injection, unauthorized tool invocation.
+- **NIST SP 800-218 (SSDF v1.1 / Draft 1.2)** — secure software verification and supply-chain governance.
 
 ## Reference Files
 
-- For detailed stack-specific checks (JWT/Auth, SQL/NoSQL, SSRF, Uploads, Webhooks), see [owasp-stack-checklists.md](references/owasp-stack-checklists.md).
+- For detailed stack-specific checks aligned with OWASP Top 10:2025, ASVS 5.0, and LLM/Agentic security, see [owasp-stack-checklists.md](references/owasp-stack-checklists.md).
 
 ## Examples
 

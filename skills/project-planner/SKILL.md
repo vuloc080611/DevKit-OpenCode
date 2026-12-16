@@ -2,11 +2,12 @@
 name: project-planner
 description: Use whenever breaking down an approved spec, feature, or multi-file refactor into an ordered engineering plan ("implementation plan", "break down tasks", "roadmap", "lập kế hoạch", "chia task"). Produces dependency-ordered vertical slices with exact file targets, parallelizable tracks, risks, and per-task verification commands.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: planning
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "DORA 2025-2026 Small Batches, Mike Cohn SPIDR, McConnell Software Estimation"
 ---
 
 # Project Planner — Ordered Task Breakdown with Verification
@@ -72,6 +73,16 @@ Turn a clear goal or specification into an executable, dependency-ordered plan w
 ## Risks & Mitigations
 - <Risk> → <Mitigation / Rollback>
 ```
+
+## Grounded In (Canonical References)
+
+- **DORA State of DevOps Reports (2024–2026)** — *Small Batches* discipline to counter AI-driven review bottlenecks and *Deployment Rework Rate*.
+- **Mike Cohn** — *Agile Estimating and Planning* & **SPIDR** vertical slicing heuristics.
+- **Steve McConnell** — *Software Estimation* — managing the Cone of Uncertainty and explicit risk buffers.
+
+## Reference Files
+
+- For Small Batch thresholds, SPIDR splitting axes, and pre-mortem risk templates, see [slicing-and-risk-patterns.md](references/slicing-and-risk-patterns.md).
 
 ## Examples
 

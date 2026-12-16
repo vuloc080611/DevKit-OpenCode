@@ -2,11 +2,12 @@
 name: code-review
 description: Perform a thorough, multi-dimensional code review covering correctness, edge cases, maintainability, and test quality with severity-ranked findings and concrete fixes. Use when reviewing pull requests, git diffs, or source files ("review code", "check PR", "đánh giá đoạn code này"). For dedicated OWASP or auth security audits, prefer security-review.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: quality
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Google Engineering Practices, Sadowski ICSE-SEIP 2018, Bacchelli & Bird ICSE 2013, GitClear 2026"
 ---
 
 # Code Review — Multi-Dimensional Engineering Review
@@ -27,8 +28,8 @@ Deliver high-signal, actionable code reviews focused on real bugs, missing edge 
    - **Correctness & Edge Cases:** Off-by-one, null/undefined, empty collections, error propagation, race conditions, partial failure, resource leaks.
    - **Security & Trust Boundaries:** Input validation, auth/authz checks, secret exposure, injection risks.
    - **Performance & Scalability:** Unbounded loops, N+1 queries, blocking I/O in async paths, redundant allocations.
-   - **Maintainability & Design:** Single responsibility, clear naming, shallow control flow, public contract clarity, backward compatibility.
-   - **Tests & Verification:** Are new branches and failure paths tested? Are assertions meaningful rather than mock-tautologies?
+   - **Maintainability & Design:** Single responsibility, clear naming, shallow control flow, public contract clarity, backward compatibility, and **AI-diff anti-duplication** (check for copy-paste clones of existing repo helpers per GitClear 2026).
+   - **Tests & Verification:** Are new branches and failure paths tested? Are assertions meaningful rather than mock-tautologies? Flag oversized PRs (>400 logical LOC) for splitting when reviewability suffers.
 3. **Rank Findings by Severity**:
    - **`[Blocker]`**: Bugs, data corruption, security flaws, broken builds — must fix before merge.
    - **`[Major]`**: Missing edge-case handling, missing critical tests, significant performance/maintenance traps.
@@ -64,6 +65,16 @@ Deliver high-signal, actionable code reviews focused on real bugs, missing edge 
 - Covered: ...
 - Missing: ...
 ```
+
+## Grounded In (Canonical References)
+
+- **Google Engineering Practices** (*How to do a code review*) & **Sadowski et al. (ICSE-SEIP 2018)** — structured severity triage and educational, concrete review feedback.
+- **Bacchelli & Bird (ICSE 2013, Microsoft)** & **Rigby & Bird (ESEC/FSE 2013)** — defect-finding effectiveness peaks at small batches (~200–400 LOC) focused on logic over style.
+- **GitClear "Maintainability Gap" Report (2025–2026)** — auditing AI-assisted diffs for cloned blocks (+81%), silent fail-open fallbacks, and short-term churn.
+
+## Reference Files
+
+- For empirical batch-size thresholds and the AI-Diff Audit Checklist, see [empirical-review-rubric.md](references/empirical-review-rubric.md).
 
 ## Examples
 

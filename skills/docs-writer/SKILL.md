@@ -2,11 +2,12 @@
 name: docs-writer
 description: Write clear technical documentation including module/function docstrings, API guides, architecture overviews, and operational runbooks grounded strictly in inspected source code. Use when documenting modules, writing docstrings, or creating developer/ops guides ("viết docs", "viết docstring", "tài liệu kỹ thuật", "runbook"). For top-level README.md, use readme-generator; for ADRs, use architecture-decision.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: devtools
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Diataxis Framework, Google Developer Docs Style Guide, C4 Model, Google SRE Book"
 ---
 
 # Docs Writer — Clear Technical Docs & Docstrings
@@ -24,11 +25,12 @@ Produce concise, maintainable documentation that explains contracts, invariants,
 1. **Read the Source Code & Callers Completely**:
    - Inspect exact parameter types, return shapes, default values, thrown errors, side effects, and concurrency/idempotency guarantees.
    - Check existing doc style in the repo (JSDoc/TSDoc, Google/NumPy Python docstrings, GoDoc, Rustdoc).
-2. **Match Audience & Format**:
+2. **Select Diátaxis Quadrant & Match Audience**:
+   - Classify the doc into **one** Diátaxis quadrant (*Tutorial*, *How-to Guide*, *Reference*, or *Explanation*) so it never blurs modes:
    - **Code Docstrings:** Document *contract, invariants, units, edge cases, and raised errors* — skip restating types already clear from signatures.
-   - **Developer / Integration Guides:** Prerequisites → Auth → End-to-End Example → Error Handling → Edge Cases.
-   - **Migration / Upgrade Guides:** What Changed → Breaking Impacts → Step-by-Step Upgrade → Verification Check.
-   - **Operational Runbooks:** Trigger/Alert → Quick Triage Checks → Diagnosis → Safe Mitigation / Rollback → Escalation.
+   - **Developer / Integration Guides (How-to / Tutorial):** Prerequisites → Auth → End-to-End Example → Error Handling → Edge Cases.
+   - **Architecture Overviews (Explanation):** Use **C4 Model** zoom levels (Context → Containers → Components).
+   - **Operational Runbooks (SRE):** Trigger/Alert → Read-Only Triage Checks → Diagnosis → Safe Mitigation / Rollback → Recovery Verification.
 3. **Preserve Unrelated Comments & Code Integrity**:
    - When adding docstrings to source files, keep existing behavior and unrelated comments untouched.
 4. **Verify Examples & Signatures**:
@@ -40,6 +42,17 @@ Produce concise, maintainable documentation that explains contracts, invariants,
 - **DO NOT** guess undocumented error codes, default timeouts, or side effects without reading the implementation.
 - **DO NOT** alter code logic while "just adding docstrings" (if you spot a bug, document/flag it separately).
 - **DO NOT** write sprawling prose where a 4-row table or runnable example communicates twice as fast.
+
+## Grounded In (Canonical References)
+
+- **Daniele Procida** — **Diátaxis Documentation Framework** — strict separation of Tutorials, How-to Guides, Reference, and Explanation.
+- **Google Developer Documentation Style Guide** — active voice, second-person clarity, and concise scannable structure.
+- **Simon Brown** — **C4 Model** — layered Context, Container, and Component architecture diagrams.
+- **Google SRE Book** — actionable operational runbooks with read-only triage before mutating mitigations.
+
+## Reference Files
+
+- For the Diátaxis quadrant selector, C4 diagram checklist, and style rules, see [diataxis-and-c4-templates.md](references/diataxis-and-c4-templates.md).
 
 ## Examples
 

@@ -2,11 +2,12 @@
 name: incremental-implementation
 description: Use whenever implementing a multi-file plan, cross-layer feature (DB + API + UI), or large migration in small verifiable vertical slices ("làm từng bước nhỏ", "incremental", "vertical slice", "safe rollout"). Keeps the build green after every slice via checkpoints, feature flags, or expand-then-switch boundaries.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: implementation
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "DORA 2025-2026, GitClear 2025-2026, Fowler Branch by Abstraction, Farley Modern SWE"
 ---
 
 # Incremental Implementation — Small Verifiable Slices
@@ -21,8 +22,9 @@ Build complex changes through thin, working increments where each slice compiles
 
 ## Step-by-Step Workflow
 
-1. **Confirm Baseline Green State**:
+1. **Confirm Baseline Green State & Search-Before-Write**:
    - Before touching files, run existing tests/build/typecheck (or `git status`) to verify whether the starting tree is clean and passing.
+   - **Search-Before-Write (GitClear Anti-Duplication Gate):** Before creating any new helper, validator, or adapter, search the repository for existing utilities so you reuse instead of duplicating logic.
 2. **Select the Next Minimal Vertical Slice**:
    - Choose a slice small enough to inspect and verify in a single pass (typically 1-3 closely coupled files).
    - Protect incomplete multi-slice work on `main` using safe seams: **feature flags**, **branch-by-abstraction** (new implementation alongside old behind an interface), or **expand-then-switch** (never break live callers mid-migration).
@@ -56,6 +58,17 @@ Build complex changes through thin, working increments where each slice compiles
 - **Verified:** `<command>` → `<result>`
 - **Next:** Slice <N+1> (<brief description>)
 ```
+
+## Grounded In (Canonical References)
+
+- **DORA State of DevOps Reports (2025–2026)** — Small verified batches prevent AI-driven delivery instability and rework.
+- **GitClear "Maintainability Gap" Reports (2025–2026)** — Search-Before-Write counters the 81% rise in cloned code blocks.
+- **Martin Fowler** — *Branch by Abstraction* & *Feature Toggles* — keeping `main` continuously green across multi-step migrations.
+- **Dave Farley** — *Modern Software Engineering* — iterative feedback loops and working incrementally.
+
+## Reference Files
+
+- For Branch-by-Abstraction, Feature Toggles, Expand-Contract seams, and the Slice Exit Gate, see [safe-delivery-patterns.md](references/safe-delivery-patterns.md).
 
 ## Examples
 

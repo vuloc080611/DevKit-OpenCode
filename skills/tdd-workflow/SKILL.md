@@ -2,11 +2,12 @@
 name: tdd-workflow
 description: Use whenever implementing business logic, API handlers, parsers, validators, or bug fixes using Red-Green-Refactor ("viết test trước", "TDD", "Red-Green-Refactor", "test-first"). Strictly bans writing production code before watching a new failing test fail for the expected reason.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: implementation
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Kent Beck TDD, Meszaros xUnit Test Patterns, Khorikov Unit Testing, Nagappan et al."
 ---
 
 # TDD Workflow — Strict Red-Green-Refactor Discipline
@@ -60,6 +61,17 @@ Write no production logic before a failing test proves what is missing or broken
 ## Iron Rule
 
 > **If you wrote production code before seeing a failing test for that behavior, delete or revert the production code, write the failing test first, verify RED, then re-implement.**
+
+## Grounded In (Canonical References)
+
+- **Kent Beck** — *Test-Driven Development: By Example* — Red-Green-Refactor loop, Triangulation, and Obvious Implementation.
+- **Gerard Meszaros** — *xUnit Test Patterns* — Test Doubles taxonomy (Fake vs Stub vs Spy vs Mock).
+- **Vladimir Khorikov** — *Unit Testing: Principles, Practices, and Patterns* — Four Pillars (regression protection, refactoring resistance, fast feedback, maintainability).
+- **Nagappan et al. (Microsoft / IBM Empirical Study)** — TDD teams recorded 40–90% lower pre-release defect density with manageable upfront cost.
+
+## Reference Files
+
+- For the Test Double decision guide, Khorikov's 4 Pillars, and Boundary Value checklists, see [tdd-patterns-and-doubles.md](references/tdd-patterns-and-doubles.md).
 
 ## Examples
 

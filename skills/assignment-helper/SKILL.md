@@ -2,11 +2,12 @@
 name: assignment-helper
 description: Use whenever mentoring students on university programming labs, term projects, or graduation capstones ("hỗ trợ đồ án", "bài tập lớn", "assignment", "viết báo cáo đồ án", "viva defense"). Covers rubric unpacking, clean module architecture, report outlines, real test evaluation, and defense prep without fabricating data or plagiarizing.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: learning
   audience: students-and-developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "ACM Code of Ethics, IEEE Academic Integrity, ISO/IEC/IEEE 29148, C4 & UML 2.5"
 ---
 
 # Assignment Helper — Structured Coursework & Capstone Mentor
@@ -67,6 +68,13 @@ Guide students to build solid, well-tested academic projects and clear technical
 > 4. **3 Likely Defense Questions:**
 >    - *Làm sao tránh 2 sinh viên mượn cùng lúc quyển sách cuối cùng?* (Row lock / conditional `UPDATE books SET available = available - 1 WHERE id = $1 AND available > 0`).
 
+## Grounded In (Canonical References)
+
+- **ACM Code of Ethics & Professional Conduct** & **IEEE Academic Integrity Guidelines** — honest attribution, zero fabricated data, and genuine student comprehension.
+- **ISO/IEC/IEEE 29148** — clear Functional & Non-Functional requirement tables for term projects and graduation theses.
+- **UML 2.5 & C4 Model (Simon Brown)** — structured Use Case, Sequence, ERD, and Container/Component architecture diagrams.
+- **IMRaD & IEEE/APA Citation Standards** — reproducible methodology, real test evidence, and honest limitation reporting.
+
 ## Reference Files
 
-- For a complete university capstone report outline, real-test table, and defense Q&A checklist, see [capstone-report-template.md](references/capstone-report-template.md).
+- For a complete university capstone report outline (IMRaD + ISO 29148 + C4/UML), real-test table, citation format, and defense Q&A checklist, see [capstone-report-template.md](references/capstone-report-template.md).

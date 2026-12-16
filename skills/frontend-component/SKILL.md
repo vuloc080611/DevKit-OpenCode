@@ -2,11 +2,12 @@
 name: frontend-component
 description: Build clean, accessible, responsive, maintainable UI components that strictly follow the project's existing design system and avoid generic AI visual slop. Covers semantic HTML, keyboard navigation, ARIA states, loading/empty/error UI, and clean state boundaries. Use when creating or refining React/Vue/Svelte/HTML components ("tạo component", "UI component", "accessible form", "frontend").
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: web-backend
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "W3C WCAG 2.2 (ISO/IEC 40500), WAI-ARIA APG, Core Web Vitals INP, Nielsen 10 Heuristics"
 ---
 
 # Frontend Component — Accessible, Intentional UI Engineering
@@ -60,9 +61,16 @@ Craft production-grade UI components that feel native to the project's design sy
 - [ ] Mobile-friendly layout (`360px`+) without horizontal overflow
 - [ ] Typecheck & build pass after final edit
 
+## Grounded In (Canonical References)
+
+- **W3C WCAG 2.2 Recommendation (ISO/IEC 40500)** — Focus Appearance (2.4.11/2.4.12), Dragging Movements alternative (2.5.7), Target Size Minimum ≥ 24×24 CSS px (2.5.8), Redundant Entry (3.3.7).
+- **WAI-ARIA Authoring Practices Guide (APG)** — standard keyboard and ARIA contracts for Dialog, Combobox, Tabs, and Menu widgets.
+- **Google Core Web Vitals (2025–2026)** — keeping interactive responsiveness **INP <= 200ms** and visual stability **CLS <= 0.1**.
+- **Nielsen Norman Group** — *10 Usability Heuristics* (visibility of system status, error prevention, clear recovery).
+
 ## Reference Files
 
-- For interactive ARIA keyboard contracts (Dialog, Combobox, Tabs, Menu), responsive targets, and React state pitfalls, see [a11y-and-ui-checklist.md](references/a11y-and-ui-checklist.md).
+- For WCAG 2.2 AA requirements, interactive ARIA keyboard contracts, INP responsiveness, and React state pitfalls, see [a11y-and-ui-checklist.md](references/a11y-and-ui-checklist.md).
 
 ## Examples
 

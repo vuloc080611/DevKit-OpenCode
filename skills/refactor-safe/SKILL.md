@@ -2,11 +2,12 @@
 name: refactor-safe
 description: Restructure existing code across functions or modules without changing external behavior by building characterization tests first, applying small mechanical steps, migrating callers explicitly, and verifying tests after every step. Use when extracting modules, renaming contracts, or splitting monoliths ("refactor an toàn", "tách module", "clean up without breaking"). For local simplification of nested logic, use code-simplification.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: quality
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Martin Fowler Refactoring 2nd Ed, Michael Feathers Legacy Code, GitClear 2026"
 ---
 
 # Refactor Safe — Behavior-Preserving Structural Improvement
@@ -52,6 +53,16 @@ Improve internal code structure without altering observable external behavior, b
 - [ ] Baseline tests pass (characterization tests added if coverage was lacking)
 - [ ] Zero behavior changes mixed into refactor
 - [ ] Full test suite, typecheck, and lint pass after final edit
+
+## Grounded In (Canonical References)
+
+- **Martin Fowler** — *Refactoring: Improving the Design of Existing Code* (2nd ed.) — catalog of behavior-preserving mechanical moves and the Two-Hat Rule.
+- **Michael Feathers** — *Working Effectively with Legacy Code* — Characterization Tests, Seams, Sprout/Wrap techniques, and safe dependency breaking.
+- **GitClear "Maintainability Gap" Report (2025–2026)** — actively countering the 70% decline in structural refactoring across AI-assisted codebases.
+
+## Reference Files
+
+- For Feathers' Legacy Seam techniques and Fowler's Code Smell → Refactoring Move lookup table, see [fowler-feathers-playbook.md](references/fowler-feathers-playbook.md).
 
 ## Examples
 

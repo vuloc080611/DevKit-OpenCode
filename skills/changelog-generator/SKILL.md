@@ -2,11 +2,12 @@
 name: changelog-generator
 description: Use whenever preparing a release, summarizing git history between tags/commits, or updating CHANGELOG.md ("tạo changelog", "release notes", "tổng hợp commit", "prepare release"). Produces Keep-a-Changelog notes from real git log history, handling breaking changes (`!`), monorepo paths, and untagged repos.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: devtools
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Keep a Changelog v1.1.0, Semantic Versioning v2.0.0"
 ---
 
 # Changelog Generator — Release Notes from Real Git History
@@ -68,6 +69,15 @@ Produce accurate, user-focused release notes directly from `git log` commit rang
 ### Security
 - ...
 ```
+
+## Grounded In (Canonical References)
+
+- **Keep a Changelog v1.1.0** — human-centric release grouping (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) and ISO-8601 dates.
+- **Semantic Versioning (SemVer) v2.0.0** — deterministic `MAJOR.MINOR.PATCH` version increment rules and explicit breaking-change migration notes.
+
+## Reference Files
+
+- For the SemVer bump matrix and Breaking Change migration-note checklist, see [semver-and-release-notes.md](references/semver-and-release-notes.md).
 
 ## Examples
 

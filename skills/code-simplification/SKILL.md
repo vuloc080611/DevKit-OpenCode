@@ -2,11 +2,12 @@
 name: code-simplification
 description: Reduce accidental complexity, deep nesting, redundant abstractions, duplicate logic, and over-engineering while keeping exact behavior and clarity intact. Use when code feels bloated, over-abstracted, deeply nested, or hard to read ("đơn giản hóa code", "bớt rườm rà", "remove over-engineering", "simplify"). For cross-module restructuring needing test safety nets first, use refactor-safe.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: quality
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Ousterhout A Philosophy of Software Design, Sandi Metz Wrong Abstraction, Cognitive Complexity"
 ---
 
 # Code Simplification — Clarity Without Over-Engineering
@@ -50,6 +51,16 @@ Make code shorter, flatter, and easier for a teammate to understand in 30 second
 | 6-branch `if/else if` mapping codes | Lookup `Record<Key, Value>` / `Map` |
 | Single-implementation `BaseFoo -> FooFactory -> FooImpl` | Direct `foo()` module/function |
 | Duplicated try/catch setup across 5 handlers | Shared middleware or small helper wrapper |
+
+## Grounded In (Canonical References)
+
+- **John Ousterhout** — *A Philosophy of Software Design* (2nd ed.) — Deep vs Shallow Modules, Information Hiding, and the 3 symptoms of complexity (Change Amplification, Cognitive Load, Unknown Unknowns).
+- **Sandi Metz** — *The Wrong Abstraction* — recognizing when duplication is safer than a flag-ridden premature abstraction.
+- **G. Ann Campbell (SonarSource)** — *Cognitive Complexity* (2018) & McCabe Cyclomatic Complexity (1976) — penalizing nesting depth over raw line count.
+
+## Reference Files
+
+- For Ousterhout's Deep Module test, Sandi Metz's abstraction rule, and Cognitive Complexity heuristics, see [complexity-reduction-guide.md](references/complexity-reduction-guide.md).
 
 ## Examples
 

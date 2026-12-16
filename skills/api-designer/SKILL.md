@@ -2,11 +2,12 @@
 name: api-designer
 description: Design clean, consistent, production-ready REST or GraphQL APIs including resource modeling, HTTP methods and status codes, pagination/filtering, validation schemas, idempotency, structured error envelopes, versioning, and auth contracts. Use when designing API endpoints or OpenAPI/GraphQL schemas ("thiết kế API", "RESTful design", "OpenAPI", "GraphQL schema").
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: web-backend
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "RFC 9110, RFC 9457, OpenAPI 3.1.0, Google AIPs, Stripe API Design"
 ---
 
 # API Designer — Consistent REST & GraphQL Contracts
@@ -63,6 +64,17 @@ Design predictable, evolvable API contracts that frontend/mobile clients and bac
 ### Error Envelope Standard
 ...
 ```
+
+## Grounded In (Canonical References)
+
+- **RFC 9110** — HTTP Semantics (method safety, idempotency, status codes, `ETag`/`If-Match` conditional updates).
+- **RFC 9457** — Problem Details for HTTP APIs (`application/problem+json`, superseding RFC 7807).
+- **OpenAPI 3.1.0** — full JSON Schema 2020-12 compatibility for machine-verifiable contracts.
+- **Google API Improvement Proposals (AIPs)** & **Stripe API Design** — `Idempotency-Key`, cursor pagination, and non-breaking evolution.
+
+## Reference Files
+
+- For the RFC 9110 method matrix, RFC 9457 error envelope, and idempotency/webhook contracts, see [http-rfc-and-contracts.md](references/http-rfc-and-contracts.md).
 
 ## Examples
 

@@ -2,11 +2,12 @@
 name: leetcode-helper
 description: Coach users through specific LeetCode and interview coding problems with progressive hints, pattern recognition, brute-force-to-optimal derivation, TLE/WA debugging, and edge-case checklists without spoiling the full solution unless requested. Use for solving coding problems ("giải bài LeetCode", "gợi ý bài này", "tối ưu O(n^2) sang O(n)"). For general DSA concept lessons, use dsa-explainer.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: learning
   audience: students-and-developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "George Polya How to Solve It, Vygotsky ZPD Scaffolding, Bloom Taxonomy, CLRS"
 ---
 
 # LeetCode Helper — Guided Problem-Solving Coach
@@ -70,6 +71,16 @@ Help learners genuinely master algorithmic problem-solving through structured hi
 
 > Trả lời với code/ý tưởng của bạn để mình review, hoặc nói **"cho mình xem code mẫu"** nếu muốn mở lời giải đầy đủ.
 ```
+
+## Grounded In (Canonical References)
+
+- **George Pólya** — *How to Solve It* — 4-step heuristic (Understand → Devise a Plan → Carry Out → Look Back).
+- **Lev Vygotsky (Zone of Proximal Development)** & **Bloom's Taxonomy** — tiered scaffolding that stretches learner reasoning without spoiling answers prematurely.
+- **CLRS** — optimal substructure, greedy-choice properties, and rigorous constraint-driven complexity bounds.
+
+## Reference Files
+
+- For the 4-Tier Anti-Spoiler Scaffolding ladder and WA/TLE/MLE diagnostic table, see [polya-scaffolding-patterns.md](references/polya-scaffolding-patterns.md).
 
 ## Examples
 

@@ -2,11 +2,12 @@
 name: performance-review
 description: Use whenever investigating slow endpoints, high CPU/RAM, SQL N+1 queries, async waterfalls, memory leaks, or frontend bundle bloat ("tối ưu hiệu năng", "chậm quá", "N+1 query", "profile performance", "slow query"). Enforces measure-first profiling before optimization and reports quantified before/after gains.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: quality
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "Brendan Gregg Systems Performance, Kleppmann DDIA, Google Core Web Vitals INP, Winand SQL Performance"
 ---
 
 # Performance Review — Measure First, Optimize Second
@@ -54,6 +55,17 @@ Eliminate real bottlenecks backed by profiling, query plans, or complexity analy
 - **Post-Change Measurement:** `<exact new timing / query count / bundle delta>`
 - **Trade-offs / Notes:** `<cache invalidation, memory bound, index write cost>`
 ```
+
+## Grounded In (Canonical References)
+
+- **Brendan Gregg** — *Systems Performance* (2nd ed.) — USE Method (Utilization, Saturation, Errors), Flame Graphs, and Amdahl's Law.
+- **Martin Kleppmann** — *Designing Data-Intensive Applications (DDIA)* — p95/p99 tail latency amplification and bounded backpressure.
+- **Google Core Web Vitals (2025–2026)** — p75 budgets: **LCP <= 2.5s**, **INP <= 200ms** (replaced FID), **CLS <= 0.1**.
+- **Markus Winand** — *SQL Performance Explained* (`Use The Index, Luke`) — execution plan inspection via `EXPLAIN (ANALYZE, BUFFERS)`.
+
+## Reference Files
+
+- For the USE Method matrix, Core Web Vitals INP/LCP/CLS thresholds, and SQL plan diagnostics, see [profiling-and-budgets.md](references/profiling-and-budgets.md).
 
 ## Examples
 

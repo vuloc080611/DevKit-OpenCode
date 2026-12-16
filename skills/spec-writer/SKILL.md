@@ -2,11 +2,12 @@
 name: spec-writer
 description: Use whenever converting aligned requirements or product ideas into a concise, actionable PRD or technical specification ("write spec", "PRD", "acceptance criteria", "viết spec", "đặc tả tính năng"). Produces goals, non-goals, user flows, data contracts, edge cases, and testable Given/When/Then criteria.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: planning
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, Specification by Example"
 ---
 
 # Spec Writer — Actionable PRD & Feature Specification
@@ -78,9 +79,16 @@ Convert aligned requirements into a crisp, unambiguous specification that engine
 - None (or explicit items needing decision).
 ```
 
+## Grounded In (Canonical References)
+
+- **ISO/IEC/IEEE 29148** — Software Requirements Specification (SRS) verifiability, traceability, and consistency rules.
+- **ISO/IEC 25010:2023** — Product Quality Model (Functional Suitability, Performance Efficiency, Compatibility, Interaction Capability, Reliability, Security, Maintainability, Flexibility, Safety).
+- **Jeff Patton** — *User Story Mapping* — end-to-end user journeys before backlog slicing.
+- **Gojko Adzic** — *Specification by Example* — concrete Given/When/Then executable acceptance criteria.
+
 ## Reference Files
 
-- For the full copy-ready spec template with actors, contracts, and NFR prompts, see [prd-template.md](references/prd-template.md).
+- For the full copy-ready spec template with actors, contracts, and the ISO/IEC 25010:2023 NFR matrix, see [prd-template.md](references/prd-template.md).
 
 ## Examples
 

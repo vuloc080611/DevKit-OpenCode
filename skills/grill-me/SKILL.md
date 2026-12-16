@@ -2,11 +2,12 @@
 name: grill-me
 description: Use whenever a feature request, project idea, or architecture ask is vague, underspecified, large, or carries hidden edge cases ("build me", "add feature", "làm hệ thống", "hỏi kỹ trước khi code", "clarify requirements"). Relentlessly interview the user on constraints, failure modes, non-goals, and acceptance criteria before writing any code.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: planning
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "ISO/IEC/IEEE 29148, Wiegers Software Requirements, Cagan Inspired"
 ---
 
 # Grill Me — Requirements Interrogation Before Code
@@ -62,8 +63,19 @@ Force clarity before implementation. When requirements are ambiguous, incomplete
 
 - [ ] Codebase inspected before questioning
 - [ ] Questions grouped, prioritized (3-5 max per round), with recommended defaults
-- [ ] Edge cases, failure modes, and non-goals explicitly probed
+- [ ] Edge cases, failure modes, NFRs (ISO 25010), and non-goals explicitly probed
 - [ ] Final alignment summary confirmed by user before coding
+
+## Grounded In (Canonical References)
+
+- **ISO/IEC/IEEE 29148** — Requirements Engineering criteria (unambiguous, complete, consistent, verifiable, feasible).
+- **Karl Wiegers & Joy Beatty** — *Software Requirements* (3rd ed.) — elicitation techniques, business rules, and quality attributes.
+- **Donald Gause & Gerald Weinberg** — *Exploring Requirements* — context-free questioning before design lock-in.
+- **Marty Cagan** — *Inspired* — evaluating Value, Usability, Feasibility, and Viability risks up front.
+
+## Reference Files
+
+- For the 6-axis IEEE 29148 ambiguity matrix and Four Risks checklist, see [requirements-interrogation-rubric.md](references/requirements-interrogation-rubric.md).
 
 ## Examples
 

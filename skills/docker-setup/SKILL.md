@@ -2,11 +2,12 @@
 name: docker-setup
 description: Use whenever containerizing apps, slimming oversized Docker images, fixing slow build caches, or configuring multi-service compose.yaml stacks ("viết Dockerfile", "docker-compose", "tối ưu docker image", "Docker image too big"). Produces pinned multi-stage Dockerfiles, .dockerignore, non-root users, and healthchecked Compose configs.
 license: MIT
-compatibility: opencode
+compatibility: opencode, claude-code, cursor, antigravity, windsurf, codex
 metadata:
   category: web-backend
   audience: developers
-  version: "1.0.0"
+  version: "2.0.0"
+  standards: "CIS Docker Benchmark, OCI & BuildKit Spec, SLSA Build Track, Twelve-Factor App"
 ---
 
 # Docker Setup — Multi-Stage Dockerfiles & Clean Compose
@@ -47,9 +48,16 @@ Build small, reproducible, secure containers and dependable multi-service `compo
 - **DO NOT** bake `.env`, SSH keys, or API secrets into `Dockerfile` `ENV`/`ARG` layers (they persist in image history).
 - **DO NOT** use shell-form `CMD npm start` without checking signal forwarding (`SIGTERM` graceful shutdown).
 
+## Grounded In (Canonical References)
+
+- **CIS Docker Benchmark** — non-root execution, capability dropping (`cap_drop: [ALL]`), read-only rootfs, `no-new-privileges`, and pinned image tags/digests.
+- **OCI Image Spec & Docker BuildKit** — multi-stage isolation, `--mount=type=cache`, and `--mount=type=secret` (zero secrets leaked into layer history).
+- **SLSA Build Track & SBOM** — reproducible artifact builds and verifiable provenance.
+- **The Twelve-Factor App** — environment config separation and fast graceful shutdown (`SIGTERM` via exec-form `CMD`/`ENTRYPOINT`).
+
 ## Reference Files
 
-- For copy-ready multi-stage production Dockerfiles covering **Python (`uv` + FastAPI)**, **Go (distroless non-root)**, and **Next.js (`output: "standalone"`)**, see [multi-stack-dockerfiles.md](references/multi-stack-dockerfiles.md).
+- For copy-ready multi-stage production Dockerfiles (**Python `uv` + FastAPI**, **Go distroless**, **Next.js standalone**) and the CIS Docker Hardening Checklist, see [multi-stack-dockerfiles.md](references/multi-stack-dockerfiles.md).
 
 ## Examples
 
