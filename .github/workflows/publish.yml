@@ -1,0 +1,85 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build sdist and wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate repository and run unit tests
+        run: |
+          python scripts/validate.py
+          python -m unittest discover -s tests -v
+
+      - name: Install build & twine
+        run: python -m pip install --upgrade build twine
+
+      - name: Build distribution packages
+        run: python -m build
+
+      - name: Verify wheel bundles skills, commands, config, and AGENTS.md
+        run: |
+          python -c "
+          import glob, zipfile
+          wheels = glob.glob('dist/*.whl')
+          assert len(wheels) == 1, f'Expected 1 wheel, got {wheels}'
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+          required = [
+              'devkit_cli/cli.py',
+              'devkit_cli/_bundled/AGENTS.md',
+              'devkit_cli/_bundled/SOURCES.md',
+              'devkit_cli/_bundled/config/opencode.jsonc.example',
+              'devkit_cli/_bundled/skills/grill-me/SKILL.md',
+              'devkit_cli/_bundled/skills/testing-strategy/SKILL.md',
+              'devkit_cli/_bundled/commands/ci.md',
+          ]
+          missing = [r for r in required if r not in names]
+          assert not missing, f'Missing bundled assets in wheel: {missing}'
+          print(f'Verified {len(names)} files inside {wheels[0]}')
+          "
+
+      - name: Check package metadata with twine
+        run: twine check dist/*
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  publish-pypi:
+    name: Publish to PyPI via OIDC Trusted Publishing
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/devkit-opencode
+    permissions:
+      id-token: write
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
