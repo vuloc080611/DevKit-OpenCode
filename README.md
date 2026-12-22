@@ -54,8 +54,13 @@ devkit install --agent opencode
 
 # Hoặc cài cho Claude Code / Cursor / Antigravity / tất cả 6 agent cùng lúc
 devkit install --agent claude --profile web
-devkit install --agent antigravity --profile all
+devkit install --agent antigravity --profile backend
 devkit install --agent all --scope project
+
+# Tra cứu nhanh danh sách profile, tìm skill theo từ khóa hoặc xem chi tiết skill
+devkit profiles
+devkit search owasp
+devkit show tdd-workflow
 
 # Kiểm tra sức khỏe cài đặt hoặc gỡ sạch không ảnh hưởng skill cá nhân
 devkit doctor --agent all

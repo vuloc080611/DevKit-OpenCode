@@ -53,8 +53,13 @@ devkit install --agent opencode
 
 # Or install for Claude Code, Cursor, Antigravity, or all 6 agents
 devkit install --agent claude --profile web
-devkit install --agent antigravity --profile all
+devkit install --agent antigravity --profile backend
 devkit install --agent all --scope project
+
+# Explore profiles, search skills by keyword, or inspect any SKILL.md
+devkit profiles
+devkit search owasp
+devkit show tdd-workflow
 
 # Verify installation health or uninstall cleanly without touching personal skills
 devkit doctor --agent all
