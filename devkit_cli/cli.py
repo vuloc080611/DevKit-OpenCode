@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from devkit_cli import __version__
+from devkit_cli.catalog import get_skill_metadata, search_skills
 from devkit_cli.installer import (
     check_status_and_doctor,
     expand_agents,
@@ -75,6 +77,24 @@ def build_parser() -> argparse.ArgumentParser:
     # list
     p_list = sub.add_parser("list", help="List available skills in a profile")
     p_list.add_argument("--profile", choices=tuple(PROFILES.keys()), default="all")
+    p_list.add_argument("--json", action="store_true", help="Output skill list as JSON")
+
+    # search
+    p_search = sub.add_parser("search", help="Search DevKit skills by keyword")
+    p_search.add_argument("query", help="Keyword(s) to search across skill names, descriptions, and bodies")
+    p_search.add_argument(
+        "--profile",
+        choices=tuple(PROFILES.keys()),
+        default=None,
+        help="Optional profile filter",
+    )
+    p_search.add_argument("--json", action="store_true", help="Output search results as JSON")
+
+    # show
+    p_show = sub.add_parser("show", help="Inspect a skill's metadata, sections, or raw SKILL.md")
+    p_show.add_argument("skill", help="Skill name (e.g. tdd-workflow, security-review)")
+    p_show.add_argument("--raw", action="store_true", help="Print full SKILL.md body")
+    p_show.add_argument("--json", action="store_true", help="Output skill details as JSON")
 
     return parser
 
@@ -85,9 +105,66 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "list":
         skills = PROFILES[args.profile]
+        if args.json:
+            print(
+                json.dumps(
+                    {"profile": args.profile, "count": len(skills), "skills": list(skills)},
+                    indent=2,
+                )
+            )
+            return 0
         print(f"Profile `{args.profile}` ({len(skills)} skills):")
         for idx, name in enumerate(skills, start=1):
             print(f"  {idx:2d}. {name}")
+        return 0
+
+    if args.command == "search":
+        matches = search_skills(args.query, profile=args.profile)
+        if args.json:
+            print(
+                json.dumps(
+                    {
+                        "query": args.query,
+                        "profile": args.profile,
+                        "count": len(matches),
+                        "results": [m.to_dict() for m in matches],
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
+            return 0
+        if not matches:
+            print(f"No skills matched {args.query!r}.")
+            return 0
+        print(f"Found {len(matches)} skill(s) matching {args.query!r}:")
+        for item in matches:
+            desc = item.description or "(no description)"
+            if len(desc) > 96:
+                desc = desc[:93].rstrip() + "..."
+            print(f"  - {item.name:<28} {desc}")
+        return 0
+
+    if args.command == "show":
+        item = get_skill_metadata(args.skill)
+        if item is None:
+            print(f"Error: unknown skill `{args.skill}`. Run `devkit list` to view available skills.", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(item.to_dict(include_body=args.raw), indent=2, ensure_ascii=False))
+            return 0
+        if args.raw:
+            print(item.path.read_text(encoding="utf-8"))
+            return 0
+        print(f"Skill      : {item.name}")
+        print(f"Description: {item.description or '-'}")
+        print(f"Profiles   : {', '.join(item.profiles)}")
+        print(f"Words      : {item.word_count}")
+        print(f"Path       : {item.path}")
+        if item.headings:
+            print("Sections   :")
+            for heading in item.headings[:10]:
+                print(f"  - {heading}")
         return 0
 
     try:
