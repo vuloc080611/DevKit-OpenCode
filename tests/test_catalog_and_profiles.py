@@ -2,84 +2,105 @@
 
 from __future__ import annotations
 
+import io
 import json
-
-import pytest
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
 
 from devkit_cli.catalog import get_skill_metadata, load_skill_catalog, search_skills
 from devkit_cli.cli import main
 from devkit_cli.profiles import ALL_SKILLS, PROFILE_DESCRIPTIONS, PROFILES
 
 
-def test_every_canonical_skill_loads_with_description() -> None:
-    catalog = load_skill_catalog()
-    names = [item.name for item in catalog]
-    assert len(catalog) == len(ALL_SKILLS)
-    assert set(names) == set(ALL_SKILLS)
-    for item in catalog:
-        assert item.description.strip(), f"Missing description for {item.name}"
-        assert item.word_count > 50, f"Unexpectedly short SKILL.md for {item.name}"
+class CatalogAndProfilesTests(unittest.TestCase):
+    def test_every_canonical_skill_loads_with_description(self) -> None:
+        catalog = load_skill_catalog()
+        names = [item.name for item in catalog]
+        self.assertEqual(len(catalog), len(ALL_SKILLS))
+        self.assertEqual(set(names), set(ALL_SKILLS))
+        for item in catalog:
+            self.assertTrue(item.description.strip(), f"Missing description for {item.name}")
+            self.assertGreater(item.word_count, 50, f"Unexpectedly short SKILL.md for {item.name}")
+
+    def test_backend_and_devops_profiles_reference_valid_skills(self) -> None:
+        self.assertIn("backend", PROFILES)
+        self.assertIn("devops", PROFILES)
+        all_set = set(ALL_SKILLS)
+        for name, members in PROFILES.items():
+            self.assertIn(name, PROFILE_DESCRIPTIONS)
+            self.assertEqual(len(members), len(set(members)), f"Duplicate skill in profile {name}")
+            self.assertTrue(set(members).issubset(all_set), f"Unknown skill in profile {name}")
+
+    def test_search_skills_ranking_and_profile_filter(self) -> None:
+        owasp_hits = search_skills("owasp")
+        self.assertTrue(owasp_hits)
+        self.assertEqual(owasp_hits[0].name, "security-review")
+
+        tdd_hits = search_skills("tdd")
+        self.assertTrue(tdd_hits)
+        self.assertEqual(tdd_hits[0].name, "tdd-workflow")
+
+        devops_hits = search_skills("docker", profile="devops")
+        self.assertTrue(any(h.name == "docker-setup" for h in devops_hits))
+        self.assertTrue(all(h.name in PROFILES["devops"] for h in devops_hits))
+
+        self.assertEqual(search_skills("definitely-nonexistent-xyz-token"), [])
+
+    def test_cli_list_search_show_and_profiles_json(self) -> None:
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = main(["profiles", "--json"])
+        self.assertEqual(rc, 0)
+        prof_data = json.loads(out.getvalue())
+        self.assertEqual(prof_data["count"], len(PROFILES))
+        self.assertTrue(any(p["name"] == "backend" for p in prof_data["profiles"]))
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = main(["list", "--profile", "devops", "--json"])
+        self.assertEqual(rc, 0)
+        list_data = json.loads(out.getvalue())
+        self.assertEqual(list_data["profile"], "devops")
+        self.assertEqual(list_data["count"], len(PROFILES["devops"]))
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = main(["search", "security", "--json"])
+        self.assertEqual(rc, 0)
+        search_data = json.loads(out.getvalue())
+        self.assertGreaterEqual(search_data["count"], 1)
+        self.assertEqual(search_data["results"][0]["name"], "security-review")
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = main(["show", "tdd-workflow", "--json"])
+        self.assertEqual(rc, 0)
+        show_data = json.loads(out.getvalue())
+        self.assertEqual(show_data["name"], "tdd-workflow")
+        self.assertIn("core", show_data["profiles"])
+        self.assertNotIn("body", show_data)
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = main(["show", "tdd-workflow", "--raw", "--json"])
+        self.assertEqual(rc, 0)
+        raw_data = json.loads(out.getvalue())
+        self.assertIn("body", raw_data)
+        self.assertGreater(len(raw_data["body"]), 100)
+
+        err = io.StringIO()
+        with redirect_stderr(err):
+            rc = main(["show", "nonexistent-skill"])
+        self.assertEqual(rc, 1)
+        self.assertIn("unknown skill", err.getvalue().lower())
+
+    def test_get_skill_metadata_case_insensitive(self) -> None:
+        meta = get_skill_metadata("API-DESIGNER")
+        self.assertIsNotNone(meta)
+        assert meta is not None
+        self.assertEqual(meta.name, "api-designer")
+        self.assertIn("backend", meta.profiles)
 
 
-def test_backend_and_devops_profiles_reference_valid_skills() -> None:
-    assert "backend" in PROFILES
-    assert "devops" in PROFILES
-    all_set = set(ALL_SKILLS)
-    for name, members in PROFILES.items():
-        assert name in PROFILE_DESCRIPTIONS
-        assert len(members) == len(set(members)), f"Duplicate skill in profile {name}"
-        assert set(members).issubset(all_set), f"Unknown skill in profile {name}"
-
-
-def test_search_skills_ranking_and_profile_filter() -> None:
-    owasp_hits = search_skills("owasp")
-    assert owasp_hits
-    assert owasp_hits[0].name == "security-review"
-
-    tdd_hits = search_skills("tdd")
-    assert tdd_hits
-    assert tdd_hits[0].name == "tdd-workflow"
-
-    devops_hits = search_skills("docker", profile="devops")
-    assert any(h.name == "docker-setup" for h in devops_hits)
-    assert all(h.name in PROFILES["devops"] for h in devops_hits)
-
-    assert search_skills("definitely-nonexistent-xyz-token") == []
-
-
-def test_cli_list_search_show_and_profiles_json(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["profiles", "--json"]) == 0
-    prof_data = json.loads(capsys.readouterr().out)
-    assert prof_data["count"] == len(PROFILES)
-    assert any(p["name"] == "backend" for p in prof_data["profiles"])
-
-    assert main(["list", "--profile", "devops", "--json"]) == 0
-    list_data = json.loads(capsys.readouterr().out)
-    assert list_data["profile"] == "devops"
-    assert list_data["count"] == len(PROFILES["devops"])
-
-    assert main(["search", "security", "--json"]) == 0
-    search_data = json.loads(capsys.readouterr().out)
-    assert search_data["count"] >= 1
-    assert search_data["results"][0]["name"] == "security-review"
-
-    assert main(["show", "tdd-workflow", "--json"]) == 0
-    show_data = json.loads(capsys.readouterr().out)
-    assert show_data["name"] == "tdd-workflow"
-    assert "core" in show_data["profiles"]
-    assert "body" not in show_data
-
-    assert main(["show", "tdd-workflow", "--raw", "--json"]) == 0
-    raw_data = json.loads(capsys.readouterr().out)
-    assert "body" in raw_data and len(raw_data["body"]) > 100
-
-    assert main(["show", "nonexistent-skill"]) == 1
-    err = capsys.readouterr().err
-    assert "unknown skill" in err.lower()
-
-
-def test_get_skill_metadata_case_insensitive() -> None:
-    meta = get_skill_metadata("API-DESIGNER")
-    assert meta is not None
-    assert meta.name == "api-designer"
-    assert "backend" in meta.profiles
+if __name__ == "__main__":
+    unittest.main()
