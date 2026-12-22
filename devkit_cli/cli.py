@@ -15,7 +15,7 @@ from devkit_cli.installer import (
     install_for_agent,
     uninstall_for_agent,
 )
-from devkit_cli.profiles import PROFILES, SUPPORTED_AGENTS
+from devkit_cli.profiles import PROFILE_DESCRIPTIONS, PROFILES, SUPPORTED_AGENTS
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -74,6 +74,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_doctor.add_argument("--project-dir", type=Path, default=None)
     p_doctor.add_argument("--target", type=Path, default=None)
 
+    # profiles
+    p_profiles = sub.add_parser("profiles", help="List all skill profiles with descriptions and counts")
+    p_profiles.add_argument("--json", action="store_true", help="Output profiles as JSON")
+
     # list
     p_list = sub.add_parser("list", help="List available skills in a profile")
     p_list.add_argument("--profile", choices=tuple(PROFILES.keys()), default="all")
@@ -102,6 +106,28 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "profiles":
+        if args.json:
+            payload = {
+                "count": len(PROFILES),
+                "profiles": [
+                    {
+                        "name": name,
+                        "count": len(members),
+                        "description": PROFILE_DESCRIPTIONS.get(name, ""),
+                        "skills": list(members),
+                    }
+                    for name, members in PROFILES.items()
+                ],
+            }
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            return 0
+        print(f"Available DevKit profiles ({len(PROFILES)}):")
+        for name, members in PROFILES.items():
+            desc = PROFILE_DESCRIPTIONS.get(name, "")
+            print(f"  - {name:<10} ({len(members):2d} skills)  {desc}")
+        return 0
 
     if args.command == "list":
         skills = PROFILES[args.profile]
