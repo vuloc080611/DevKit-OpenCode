@@ -4,12 +4,13 @@ All notable changes to **DevKit OpenCode (`devkit-opencode`)** are documented in
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-23
 
 ### Added
 - **Skill Catalog Search & Inspection (`devkit search`, `devkit show`, `devkit list --json`):** Added `devkit_cli/catalog.py` for zero-dependency frontmatter parsing, relevance-ranked keyword search across all 28 skills, section/metadata inspection (`--raw`, `--json`), and JSON output for `devkit list`.
 - **New `backend` & `devops` Profiles + `devkit profiles` Command:** Added focused `backend` (18 skills) and `devops` (11 skills) installation profiles alongside `PROFILE_DESCRIPTIONS` and `devkit profiles [--json]`.
-- **Catalog & Profile Test Suite:** Added `tests/test_catalog_and_profiles.py` verifying frontmatter loading for all 28 canonical skills, profile consistency, relevance ranking, and JSON CLI outputs.
+- **Structured `--json` Output for `devkit status` & `devkit doctor`:** Added `inspect_status_and_doctor()` for machine-readable agent health diagnostics and deterministic CI exit codes.
+- **Catalog, Profile & JSON CLI Test Suite:** Added `tests/test_catalog_and_profiles.py` (pure stdlib `unittest`) verifying frontmatter loading for all 28 canonical skills, profile consistency, relevance ranking, and JSON outputs.
 
 ## [2.0.0] - 2026-12-16
 

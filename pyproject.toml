@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "devkit-opencode"
-version = "2.0.0"
+version = "2.1.0"
 description = "Evidence-based Agent Skills & Slash Commands for OpenCode, Claude Code, Cursor, Antigravity, Windsurf & Codex CLI."
 readme = "README.en.md"
 license = "MIT"
