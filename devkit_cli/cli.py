@@ -12,6 +12,7 @@ from devkit_cli.catalog import get_skill_metadata, search_skills
 from devkit_cli.installer import (
     check_status_and_doctor,
     expand_agents,
+    inspect_status_and_doctor,
     install_for_agent,
     uninstall_for_agent,
 )
@@ -66,6 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_status.add_argument("--scope", choices=("global", "project"), default="global")
     p_status.add_argument("--project-dir", type=Path, default=None)
     p_status.add_argument("--target", type=Path, default=None)
+    p_status.add_argument("--json", action="store_true", help="Output status report as JSON")
 
     # doctor
     p_doctor = sub.add_parser("doctor", help="Verify installed skills, symlinks, and JSONC config health")
@@ -73,6 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_doctor.add_argument("--scope", choices=("global", "project"), default="global")
     p_doctor.add_argument("--project-dir", type=Path, default=None)
     p_doctor.add_argument("--target", type=Path, default=None)
+    p_doctor.add_argument("--json", action="store_true", help="Output doctor diagnostics as JSON")
 
     # profiles
     p_profiles = sub.add_parser("profiles", help="List all skill profiles with descriptions and counts")
@@ -241,12 +244,23 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command in {"status", "doctor"}:
+        run_doctor = args.command == "doctor"
+        if args.json:
+            payload = inspect_status_and_doctor(
+                agents,
+                scope=args.scope,
+                project_dir=args.project_dir,
+                target_dir=args.target,
+                run_doctor=run_doctor,
+            )
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            return 1 if int(payload["issues"]) > 0 else 0  # type: ignore[arg-type]
         lines, issues = check_status_and_doctor(
             agents,
             scope=args.scope,
             project_dir=args.project_dir,
             target_dir=args.target,
-            run_doctor=(args.command == "doctor"),
+            run_doctor=run_doctor,
         )
         for line in lines:
             print(line)

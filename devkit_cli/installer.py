@@ -380,3 +380,98 @@ def check_status_and_doctor(
             lines.append(f"  [OK]   All {len(skills)} installed skills verified intact.")
 
     return lines, issues
+
+
+def inspect_status_and_doctor(
+    agents: list[str],
+    *,
+    scope: str = "global",
+    project_dir: Path | None = None,
+    target_dir: Path | None = None,
+    home_dir: Path | None = None,
+    run_doctor: bool = False,
+) -> dict[str, object]:
+    """Return structured status/doctor diagnostics suitable for JSON output."""
+    entries: list[dict[str, object]] = []
+    issues = 0
+
+    for agent in agents:
+        layout: AgentLayout = resolve_agent_layout(
+            agent,
+            scope=scope,
+            project_dir=project_dir,
+            target_dir=target_dir,
+            home_dir=home_dir,
+        )
+        if not layout.manifest_file.is_file():
+            entries.append(
+                {
+                    "agent": agent,
+                    "installed": False,
+                    "manifestFile": str(layout.manifest_file),
+                }
+            )
+            continue
+
+        manifest = json.loads(layout.manifest_file.read_text(encoding="utf-8"))
+        skills = list(manifest.get("skills", []))
+        commands = list(manifest.get("commands", []))
+        entry: dict[str, object] = {
+            "agent": agent,
+            "installed": True,
+            "devkitVersion": manifest.get("devkitVersion", "?"),
+            "profile": manifest.get("profile"),
+            "linkMode": manifest.get("linkMode"),
+            "skillsCount": len(skills),
+            "commandsCount": len(commands),
+            "manifestFile": str(layout.manifest_file),
+        }
+
+        if run_doctor:
+            skills_dir = Path(manifest.get("skillsDir", layout.skills_dir))
+            missing: list[str] = []
+            broken_links: list[str] = []
+            for skill in skills:
+                p = skills_dir / skill
+                if p.is_symlink() and not p.exists():
+                    broken_links.append(skill)
+                elif not (p / "SKILL.md").is_file():
+                    missing.append(skill)
+
+            agent_issues: list[str] = []
+            if broken_links:
+                issues += 1
+                agent_issues.append(f"Broken symlinks: {', '.join(broken_links)}")
+            if missing:
+                issues += 1
+                agent_issues.append(f"Missing SKILL.md: {', '.join(missing)}")
+
+            jsonc_valid: bool | None = None
+            jsonc_raw = manifest.get("jsoncConfig")
+            if jsonc_raw:
+                jpath = Path(jsonc_raw)
+                if jpath.is_file():
+                    try:
+                        json.loads(strip_jsonc_comments(jpath.read_text(encoding="utf-8")))
+                        jsonc_valid = True
+                    except json.JSONDecodeError as exc:
+                        issues += 1
+                        jsonc_valid = False
+                        agent_issues.append(f"Invalid JSONC config at {jpath}: {exc}")
+
+            entry["healthy"] = len(agent_issues) == 0
+            entry["brokenSymlinks"] = broken_links
+            entry["missingSkills"] = missing
+            entry["jsoncValid"] = jsonc_valid
+            entry["issues"] = agent_issues
+
+        entries.append(entry)
+
+    return {
+        "devkitVersion": __version__,
+        "command": "doctor" if run_doctor else "status",
+        "scope": scope,
+        "issues": issues,
+        "passed": issues == 0,
+        "agents": entries,
+    }

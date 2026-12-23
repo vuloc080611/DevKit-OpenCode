@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import io
 import json
+import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 
 from devkit_cli.catalog import get_skill_metadata, load_skill_catalog, search_skills
 from devkit_cli.cli import main
@@ -100,6 +102,43 @@ class CatalogAndProfilesTests(unittest.TestCase):
         assert meta is not None
         self.assertEqual(meta.name, "api-designer")
         self.assertIn("backend", meta.profiles)
+
+    def test_status_and_doctor_json_outputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "opencode_cfg"
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc_install = main(["install", "--agent", "opencode", "--profile", "core", "--target", str(target)])
+            self.assertEqual(rc_install, 0)
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc_status = main(["status", "--agent", "opencode", "--target", str(target), "--json"])
+            self.assertEqual(rc_status, 0)
+            status_data = json.loads(out.getvalue())
+            self.assertTrue(status_data["passed"])
+            self.assertEqual(status_data["command"], "status")
+            self.assertEqual(status_data["agents"][0]["profile"], "core")
+            self.assertTrue(status_data["agents"][0]["installed"])
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc_doc = main(["doctor", "--agent", "opencode", "--target", str(target), "--json"])
+            self.assertEqual(rc_doc, 0)
+            doc_data = json.loads(out.getvalue())
+            self.assertTrue(doc_data["passed"])
+            self.assertTrue(doc_data["agents"][0]["healthy"])
+
+            # Break one skill and verify doctor --json returns exit code 1 with issue details
+            broken_skill = target / "skills" / "tdd-workflow" / "SKILL.md"
+            broken_skill.unlink()
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc_bad = main(["doctor", "--agent", "opencode", "--target", str(target), "--json"])
+            self.assertEqual(rc_bad, 1)
+            bad_data = json.loads(out.getvalue())
+            self.assertFalse(bad_data["passed"])
+            self.assertIn("tdd-workflow", bad_data["agents"][0]["missingSkills"])
 
 
 if __name__ == "__main__":
