@@ -1,6 +1,7 @@
-# DevKit OpenCode (`devkit-opencode`) v2.0
+# DevKit OpenCode (`devkit-opencode`) v2.1
 
 [![Validate DevKit OpenCode](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml/badge.svg)](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml)
+[![PyPI](https://img.shields.io/pypi/v/devkit-opencode.svg)](https://pypi.org/project/devkit-opencode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills: 28](https://img.shields.io/badge/Skills-28%20(with%20References)-brightgreen.svg)](docs/SOURCES.md)
 [![Agents: 6](https://img.shields.io/badge/Agents-OpenCode%20%7C%20Claude%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Windsurf%20%7C%20Codex-purple.svg)](INSTALL.md)
@@ -9,11 +10,11 @@
 
 Bộ **28 Agent Skills** (kèm 28 bộ tài liệu tham chiếu chuyên sâu) và **10 Custom Slash Commands** theo chuẩn mở [Agent Skills (`agentskills.io`)](https://agentskills.io), hỗ trợ **6 nền tảng AI Coding Agent** (**OpenCode, Claude Code, Cursor, Antigravity, Windsurf, Codex CLI**).
 
-Điểm khác biệt cốt lõi của **v2.0**: toàn bộ kỹ năng không viết theo cảm tính mà được **chuẩn hóa trực tiếp từ giáo trình Kỹ thuật Phần mềm kinh điển, tiêu chuẩn quốc tế 2025–2026 và báo cáo thực nghiệm ngành** — xem đầy đủ thư mục trích dẫn tại [docs/SOURCES.md](docs/SOURCES.md).
+Điểm khác biệt cốt lõi từ **v2.0 → v2.1**: toàn bộ kỹ năng không viết theo cảm tính mà được **chuẩn hóa trực tiếp từ giáo trình Kỹ thuật Phần mềm kinh điển, tiêu chuẩn quốc tế 2025–2026 và báo cáo thực nghiệm ngành** — xem đầy đủ thư mục trích dẫn tại [docs/SOURCES.md](docs/SOURCES.md).
 
 ---
 
-## Điểm Nổi Bật Của v2.0
+## Điểm Nổi Bật Của v2.1
 
 1. **Chuẩn Giáo Trình & Tiêu Chuẩn Quốc Tế (Evidence-Based Skills):**
    - **Bảo mật & Supply Chain:** Cập nhật trọn bộ **OWASP Top 10:2025** (A01+SSRF, A02 Misconfiguration, **A03 Supply Chain**, **A10 Fail-Closed Exceptions**), **OWASP ASVS 5.0**, **OWASP LLM/Agentic 2025**, **NIST SP 800-218 SSDF**, **CIS Docker Benchmark**, **SLSA**.
@@ -22,7 +23,7 @@ Bộ **28 Agent Skills** (kèm 28 bộ tài liệu tham chiếu chuyên sâu) v�
 2. **Đa Nền Tảng (Single Source of Truth → 6 AI Agents):**
    - Cài từ cùng 1 nguồn `skills/` sang **OpenCode**, **Claude Code**, **Cursor** (tự sinh `.cursor/rules/devkit.mdc`), **Antigravity**, **Windsurf**, và **Codex CLI**.
 3. **Bộ Cài Đặt & CLI Thế Hệ Mới (`devkit` / `install.sh` / `install.ps1`):**
-   - Hỗ trợ `--agent`, `--profile` (`core` / `web` / `student` / `all`), `--symlink` (cập nhật tức thì bằng `git pull`), `--dry-run`, `--uninstall` (gỡ sạch theo `.devkit-manifest.json`, **không xóa nhầm skill cá nhân**), `devkit doctor`, và **gộp config không phá hủy** (`<!-- DEVKIT:START -->` + JSONC merge + auto-backup).
+   - Hỗ trợ `--agent`, `--profile` (`core` / `web` / `backend` / `devops` / `student` / `all`), `--symlink` (cập nhật tức thì bằng `git pull`), `--dry-run`, `--uninstall` (gỡ sạch theo `.devkit-manifest.json`, **không xóa nhầm skill cá nhân**), `devkit search` / `devkit show` / `devkit profiles` / `devkit doctor --json`, và **gộp config không phá hủy** (`<!-- DEVKIT:START -->` + JSONC merge + auto-backup).
 
 ---
 

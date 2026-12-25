@@ -1,6 +1,7 @@
-# DevKit OpenCode (`devkit-opencode`) v2.0
+# DevKit OpenCode (`devkit-opencode`) v2.1
 
 [![Validate DevKit OpenCode](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml/badge.svg)](https://github.com/vuloc080611/DevKit-OpenCode/actions/workflows/validate.yml)
+[![PyPI](https://img.shields.io/pypi/v/devkit-opencode.svg)](https://pypi.org/project/devkit-opencode/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills: 28](https://img.shields.io/badge/Skills-28%20(with%20References)-brightgreen.svg)](docs/SOURCES.md)
 [![Agents: 6](https://img.shields.io/badge/Agents-OpenCode%20%7C%20Claude%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Windsurf%20%7C%20Codex-purple.svg)](INSTALL.en.md)
@@ -9,11 +10,11 @@
 
 An evidence-based suite of **28 Agent Skills** (100% paired with deep `references/` playbooks) and **10 Custom Slash Commands** built on the open [Agent Skills specification (`agentskills.io`)](https://agentskills.io), supporting **6 AI coding agents**: **OpenCode, Claude Code, Cursor, Antigravity, Windsurf, and Codex CLI**.
 
-Every skill in **v2.0** is grounded in canonical software engineering textbooks, 2025–2026 international standards, and empirical engineering reports — see the full bibliography in [docs/SOURCES.md](docs/SOURCES.md).
+Every skill in **v2.1** is grounded in canonical software engineering textbooks, 2025–2026 international standards, and empirical engineering reports — see the full bibliography in [docs/SOURCES.md](docs/SOURCES.md).
 
 ---
 
-## What Makes v2.0 Different
+## What Makes v2.1 Different
 
 1. **Grounded in Canonical Textbooks, Standards & Empirical Studies:**
    - **Security & Supply Chain:** Updated for **OWASP Top 10:2025** (A01+SSRF, A02 Misconfiguration, **A03 Supply Chain Failures**, **A10 Fail-Closed Exceptional Conditions**), **OWASP ASVS 5.0**, **OWASP LLM/Agentic Top 10:2025**, **NIST SP 800-218 SSDF**, **CIS Benchmarks**, and **SLSA**.
@@ -22,7 +23,7 @@ Every skill in **v2.0** is grounded in canonical software engineering textbooks,
 2. **One Source of Truth → 6 AI Coding Agents:**
    - Install natively to **OpenCode**, **Claude Code**, **Cursor** (auto-generates `.cursor/rules/devkit.mdc`), **Antigravity**, **Windsurf**, and **Codex CLI**.
 3. **Zero-Dependency CLI & Safe Cross-OS Installers:**
-   - `devkit` CLI (`pipx` / `uvx`) plus upgraded `scripts/install.sh` & `scripts/install.ps1` with `--agent`, `--profile` (`core`, `web`, `student`, `all`), `--symlink`, `--dry-run`, `--uninstall` (manifest-tracked surgical removal), `devkit doctor`, and **non-destructive config merging**.
+   - `devkit` CLI (`pipx` / `uvx`) plus upgraded `scripts/install.sh` & `scripts/install.ps1` with `--agent`, `--profile` (`core`, `web`, `backend`, `devops`, `student`, `all`), `--symlink`, `--dry-run`, `--uninstall` (manifest-tracked surgical removal), `devkit search` / `devkit show` / `devkit profiles` / `devkit doctor --json`, and **non-destructive config merging**.
 
 ---
 
